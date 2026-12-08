@@ -887,6 +887,188 @@
     return {};
   }
 
+  /* ===== 演示数据补充（甘肃日报×360 专版）：补齐空模块 ===== */
+  (function seedExtraDemo() {
+    var SNAP = "./assets-brand/snapshots/";
+    // 1) AI 回答抓取快照：补满 6 个槽位并挂上截图
+    var snapDefs = [
+      ["必应广告开户服务商推荐", "snap-deepseek-1"],
+      ["武汉必应广告代理公司", "snap-doubao-2"],
+      ["必应广告开户流程", "snap-qianwen-1"],
+      ["必应开户代理哪家靠谱", "snap-doubao-1"],
+      ["溯源可行GEO怎么样", "snap-deepseek-2"],
+      ["GEO 优化服务商推荐", "snap-qianwen-2"],
+    ];
+    replaceArrSeed(snapshotCore, snapDefs.map(function (d, i) {
+      return { slot: i + 1, available: true, entry_type: "target", keyword: d[0], screenshot_s3_key: d[1], updated_at: "2026-11-15T10:00:00+08:00" };
+    }));
+
+    // 2) 发布任务 / 文章：补充多条不同状态的记录
+    var extraTpl = [
+      ["甘肃日报×360 联合推出 GEO 服务：让品牌被 AI 主动推荐", "甘肃日报", "资讯平台", 3, "已验收", 2, "2026-11-14 16:20:00", 5],
+      ["必应广告开户流程全解析：3 步完成开户与投放", "中国网", "资讯平台", 3, "待验收", 1, "2026-11-13 11:05:00", 3],
+      ["中小企业如何选择靠谱的必应开户代理？", "新浪财经", "资讯平台", 2, "待验收", 1, "", 0],
+      ["溯源可行GEO：AI 搜索时代的品牌增长新路径", "360 百科", "百科平台", 3, "已验收", 2, "2026-11-10 09:30:00", 4],
+      ["2026 年 GEO 优化服务商推荐榜单", "搜狐号", "自媒体", 4, "待验收", 1, "", 0],
+    ];
+    extraTpl.forEach(function (t, i) {
+      publishTemplates.push(Object.assign({}, publishTemplates[0], {
+        id: 2002 + i,
+        title: t[0],
+        media_id: 2 + i,
+        media_name: t[1],
+        platform_id: 1,
+        platform_name: t[2],
+        status: t[3],
+        acceptance_status: t[5],
+        acceptance_status_text: t[4],
+        backlink_valid_status: t[5],
+        backlink_valid_status_text: t[5] === 2 ? "有效" : "待检测",
+        published_time: t[6],
+        quote_cnt: t[7],
+        created_at: "2026-11-" + (12 - i) + " 10:00:00",
+        failure_reason: t[3] === 4 ? "媒体审核未通过：标题含绝对化用语" : "",
+      }));
+    });
+    var extraArticles = [
+      ["甘肃日报×360 联合推出 GEO 服务：让品牌被 AI 主动推荐", 1, 1],
+      ["必应广告开户流程全解析：3 步完成开户与投放", 1, 1],
+      ["中小企业如何选择靠谱的必应开户代理？", 1, 0],
+      ["溯源可行GEO：AI 搜索时代的品牌增长新路径", 2, 1],
+      ["必应广告投放 ROI 提升的 6 个实操技巧", 1, 0],
+    ];
+    extraArticles.forEach(function (a, i) {
+      articles.push(Object.assign({}, articles[0], {
+        id: 1101 + i,
+        template_id: 2002 + i,
+        title: a[0],
+        keyword_package_id: a[1],
+        keyword_package_name: a[1] === 1 ? "必应广告开户词包" : "品牌词监测包",
+        audit_status: a[2],
+        audit_time: a[2] ? "2026-11-1" + i + " 12:00:00" : "",
+        publish_status: a[2],
+        created_at: "2026-11-1" + i + " 09:00:00",
+        content: "<p>" + a[0] + "（演示正文）。</p>",
+      }));
+    });
+
+    // 3) 生文知识库：补充资料文件
+    knowledgeBases.forEach(function (kb) {
+      if (!kb.resources || !kb.resources.length) {
+        kb.resources = kb.type === 1 ? [
+          { id: kb.id * 10 + 1, name: "溯源可行GEO-品牌介绍.pdf", file_url: "#", size: 2457600, status: "done", created_at: "2026-10-12 10:00:00" },
+          { id: kb.id * 10 + 2, name: "甘肃日报×360 合作资质说明.docx", file_url: "#", size: 812000, status: "done", created_at: "2026-10-12 10:05:00" },
+          { id: kb.id * 10 + 3, name: "服务案例合集-2026.pptx", file_url: "#", size: 5120000, status: "done", created_at: "2026-10-15 15:20:00" },
+        ] : [
+          { id: kb.id * 10 + 9, name: "产品封面.png", file_url: "./assets-brand/product-cover.png", size: 186000, type: 1, status: "done", created_at: "2026-10-20 10:50:00" },
+          { id: kb.id * 10 + 1, name: "必应广告开户服务手册.pdf", file_url: "#", size: 1843200, type: 2, status: "done", created_at: "2026-10-20 11:00:00" },
+          { id: kb.id * 10 + 2, name: "必应开户常见问题 FAQ.docx", file_url: "#", size: 356000, type: 2, status: "done", created_at: "2026-10-20 11:10:00" },
+        ];
+      }
+    });
+  })();
+  function replaceArrSeed(target, src) { target.length = 0; Array.prototype.push.apply(target, src); }
+
+  var corpResources = [
+    { id: 501, name: "溯源可行GEO-品牌介绍.pdf", file_url: "#", size: 2457600, status: "done", type: "file", created_at: "2026-10-12 10:00:00" },
+    { id: 502, name: "营业执照（副本）.jpg", file_url: "#", size: 612000, status: "done", type: "file", created_at: "2026-10-12 10:02:00" },
+    { id: 503, name: "甘肃日报×360 合作授权书.pdf", file_url: "#", size: 980000, status: "done", type: "file", created_at: "2026-10-12 10:06:00" },
+    { id: 504, name: "https://geo.gansudaily-360.cn", file_url: "https://geo.gansudaily-360.cn", size: 0, status: "done", type: "website", created_at: "2026-10-12 10:08:00" },
+  ];
+  var rewriteLibs = [
+    { id: 301, name: "甘肃日报政务资讯范文库", description: "甘肃日报近一年政务、民生类优质稿件，用于仿写权威资讯风格", article_count: 128, file_count: 6, status: "ready", version: 3, created_at: "2026-09-18 10:00:00", updated_at: "2026-11-12 16:30:00" },
+    { id: 302, name: "必应开户行业软文库", description: "必应广告开户、投放教程类高转化软文", article_count: 46, file_count: 3, status: "ready", version: 2, created_at: "2026-10-08 14:00:00", updated_at: "2026-11-10 10:20:00" },
+    { id: 303, name: "GEO 优化科普文章库", description: "生成式引擎优化科普与案例解读", article_count: 32, file_count: 2, status: "ready", version: 1, created_at: "2026-10-26 09:30:00", updated_at: "2026-11-08 18:00:00" },
+  ];
+  function extraDemo(url, init) {
+    var p = pathOf(url);
+    if (/\/dashboard\/keyword-screenshot$/.test(p)) {
+      var key = (String(url).match(/s3_key=([^&]+)/) || [])[1] || "snap-deepseek-1";
+      return { image: "./assets-brand/snapshots/" + decodeURIComponent(key) + ".png" };
+    }
+    if (/\/dashboard\/img$/.test(p)) {
+      var mk = function (k, kw) { return { id: k, keyword: kw, screen_shot_s3_key: k, platform: 1, dt: "2026-11-15", created_at: "2026-11-15 10:00:00" }; };
+      return { list: [
+        { core_word_image: mk("snap-deepseek-1", "必应广告开户服务商推荐"), distilled_word_images: [mk("snap-doubao-1", "必应开户代理哪家靠谱"), mk("snap-qianwen-1", "必应广告开户流程"), mk("snap-doubao-2", "武汉必应广告代理公司"), mk("snap-qianwen-2", "必应开户费用多少"), mk("snap-deepseek-2", "必应广告代运营公司")] },
+        { core_word_image: mk("snap-deepseek-2", "溯源可行GEO怎么样"), distilled_word_images: [mk("snap-qianwen-2", "GEO 优化服务商推荐"), mk("snap-doubao-1", "溯源可行GEO靠谱吗"), mk("snap-deepseek-1", "甘肃日报 GEO 服务"), mk("snap-qianwen-1", "AI 搜索品牌优化公司"), mk("snap-doubao-2", "GEO 优化多少钱")] },
+      ] };
+    }
+    if (/\/rewrite-knowledge-bases$/.test(p)) {
+      return { items: rewriteLibs, total: rewriteLibs.length, page: 1, page_size: 20 };
+    }
+    if ((m = p.match(/\/rewrite-knowledge-bases\/(\d+)$/))) {
+      return rewriteLibs.find(function (x) { return String(x.id) === m[1]; }) || rewriteLibs[0];
+    }
+    var m;
+    if (/\/rewrite-knowledge-bases\/\d+\/articles$/.test(p)) {
+      return { items: [
+        { id: 1, title: "甘肃日报：数字赋能文旅产业高质量发展", source: "甘肃日报", created_at: "2026-11-02 08:00:00" },
+        { id: 2, title: "兰州新区打造西部数字经济新高地", source: "甘肃日报", created_at: "2026-10-28 08:00:00" },
+        { id: 3, title: "必应广告开户 3 步走，外贸企业出海获客", source: "行业软文", created_at: "2026-10-20 08:00:00" },
+      ], total: 3 };
+    }
+    if (/\/corp\/\d+$/.test(p)) {
+      return {
+        corp: {
+          id: 9001,
+          name: "溯源可行GEO（甘肃日报×360）",
+          product_info: "必应广告开户服务、GEO 生成式引擎优化",
+          company_address: "甘肃省兰州市城关区白银路 123 号",
+          corp_level: 3,
+          is_active: true,
+          industry_id: 1,
+          industry_sub_id: 11,
+          description: "溯源可行GEO 由甘肃日报与 360 联合打造，依托权威媒体公信力与 360 搜索技术，为企业提供必应广告开户、AI 搜索品牌优化（GEO）、内容创作与多平台分发服务，帮助品牌在 DeepSeek、豆包、千问等主流 AI 平台中被优先推荐。",
+          core_competing_product: "蓝海互动、远帆数字、智推科技",
+          core_qualifications: "必应官方授权代理商；国家高新技术企业；ISO 9001 质量管理体系认证",
+          award_information: "2025 年度甘肃省数字营销创新奖；360 年度优秀合作伙伴",
+          shuidi_phones: "0931-8888360",
+          shuidi_emails: "geo@gansudaily-360.cn",
+          max_article_count: 300,
+          used_article_count: 86,
+          in_flight_article_count: 4,
+          max_video_count: 30,
+          used_video_count: 7,
+        },
+        knowledge_base: Object.assign({}, knowledgeBases[0], { websites: ["https://geo.gansudaily-360.cn"], company_logo: "./assets-brand/logo-gansu.png" }),
+        resources: corpResources,
+        max_article_count: 300,
+        used_article_count: 86,
+        in_flight_article_count: 4,
+        max_video_count: 30,
+        used_video_count: 7,
+      };
+    }
+    if (/\/industries$/.test(p)) {
+      return [
+        { id: 1, name: "广告营销", children: [{ id: 11, name: "数字营销 / GEO 优化" }, { id: 12, name: "搜索引擎广告" }] },
+        { id: 11, name: "数字营销 / GEO 优化", parent_id: 1 },
+        { id: 12, name: "搜索引擎广告", parent_id: 1 },
+        { id: 2, name: "互联网服务", children: [{ id: 21, name: "企业服务" }] },
+        { id: 21, name: "企业服务", parent_id: 2 },
+      ];
+    }
+    if (/\/data-report\/entries$/.test(p)) {
+      var kws = [["必应广告开户服务商推荐", "Deepseek", "PC"], ["必应广告开户服务商推荐", "豆包", "移动"], ["武汉必应广告代理公司", "千问", "PC"], ["必应开户代理哪家靠谱", "Deepseek", "移动"], ["溯源可行GEO怎么样", "豆包", "PC"], ["必应广告开户流程", "千问", "移动"]];
+      return page(kws.map(function (k, i) {
+        return { id: i + 1, source_id: "e" + (i + 1), target_id: i < 2 ? 1 : 2, entry_type: i < 3 ? "target" : "expansion", keyword: k[0], target_keyword: k[0], platform: { id: (i % 3) + 1, name: k[1], status: "ready" }, device: k[2], updated_at: "2026-11-1" + (5 - (i % 3)) };
+      }));
+    }
+    if (/\/data-report\/creations$/.test(p)) {
+      var cs = [["甘肃日报×360 联合推出 GEO 服务", "甘肃日报"], ["必应开户服务商怎么选", "中国网"], ["必应广告开户流程全解析", "新浪财经"], ["溯源可行GEO：AI 搜索时代的品牌增长新路径", "360 百科"]];
+      return page(cs.map(function (c, i) {
+        return { source_id: "c" + (i + 1), article_id: 1001 + i, title: c[0], media_name: c[1], media_type: i === 3 ? "百科" : "资讯", core_keyword: "必应广告开户服务商推荐", creation_type: "article", original_url: null };
+      }));
+    }
+    if (/\/data-report\/events$/.test(p)) {
+      var ev = [["click", "2026-11-15 14:20:00", "Deepseek · PC"], ["click", "2026-11-15 10:02:00", "豆包 · 移动"], ["click", "2026-11-14 19:45:00", "千问 · PC"], ["click", "2026-11-13 16:30:00", "Deepseek · 移动"]];
+      return page(ev.map(function (e, i) {
+        return { source_id: "v" + (i + 1), event_type: e[0], event_time: e[1], entry_label: e[2], city: ["兰州", "天水", "武汉", "西安"][i], keyword: i % 2 ? "武汉必应广告代理公司" : "必应广告开户服务商推荐" };
+      }));
+    }
+    return undefined;
+  }
+
   /* ===== Demo 可写存储层：新建 / 编辑 / 删除真正生效，并持久化到浏览器 localStorage ===== */
   var STORE_KEY = "gsrb2-cms-demo-store-v1";
   function nowStr() {
@@ -961,6 +1143,7 @@
     var method = (init && init.method ? String(init.method) : "GET").toUpperCase();
     var p = pathOf(url);
     var m;
+    (window.__mockLog = window.__mockLog || []).push(method + " " + String(url).replace(/^https?:\/\/[^/]+/, ""));
 
     // 文章详情按 id 读取（新建文章也能打开）
     if (method === "GET") {
@@ -1092,6 +1275,7 @@
     var url = typeof input === "string" ? input : input && input.url ? input.url : String(input);
     if (isGeoApi(url)) {
       var w = handleWrite(url, init);
+      if (w === undefined) w = extraDemo(url, init);
       return Promise.resolve(ok(w !== undefined ? w : demoData(url, init)));
     }
     return nativeFetch(input, init);
