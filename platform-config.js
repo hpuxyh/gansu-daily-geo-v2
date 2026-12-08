@@ -5,10 +5,10 @@ const GLOBAL_DOMAIN_CFG_KEY = 'gsrb2-geo-oem-domain-cfg-v1';
 const GLOBAL_API_LOG_STORAGE_KEY = 'gsrb2-geo-oem-api-cfg-v5';
 
 const GLOBAL_API_PRICE_ITEMS = Object.freeze([
-  { key: 'keywordTool',      apiKey: 'kw_recommend',       authScope: 'sales', salesQuotaKey: 'keywords',  group: '售前规划',       name: '推词 API',           path: '/v1/geo/keywords/recommend',  mode: 'unit',   unit: '次', defaultCents: 500,  desc: '须登录销售账号：扣销售月额度，按次扣代理商余额' },
-  { key: 'quote',            apiKey: 'quote',              authScope: 'sales', salesQuotaKey: 'quote',     group: '售前规划',       name: '报价 API',           path: '/v1/geo/presales/quote',      mode: 'unit',   unit: '次', defaultCents: 300,  desc: '须登录销售账号：扣销售月额度，按次扣代理商余额' },
-  { key: 'baseline',         apiKey: 'baseline',           authScope: 'sales', salesQuotaKey: 'baseline',  group: '售前规划',       name: '基线 API',           path: '/v1/geo/baseline/check',      mode: 'unit',   unit: '次', defaultCents: 1500, desc: '须登录销售账号：扣销售月额度，按次扣代理商余额' },
-  { key: 'presales',         apiKey: 'diagnosis',          authScope: 'sales', salesQuotaKey: 'diagnosis', group: '售前规划',       name: '诊断报告 API',       path: '/v1/geo/report/diagnosis',    mode: 'unit',   unit: '份', defaultCents: 2500, desc: '须登录销售账号：扣销售月额度，按份扣代理商余额' },
+  { key: 'keywordTool',      apiKey: 'kw_recommend',       authScope: 'sales', salesQuotaKey: 'keywords',  group: '售前规划',       name: '推词 API',           path: '/v1/geo/keywords/recommend',  mode: 'unit',   unit: '次', defaultCents: 500,  desc: '须登录销售账号：扣销售月额度，按次扣账户余额' },
+  { key: 'quote',            apiKey: 'quote',              authScope: 'sales', salesQuotaKey: 'quote',     group: '售前规划',       name: '报价 API',           path: '/v1/geo/presales/quote',      mode: 'unit',   unit: '次', defaultCents: 300,  desc: '须登录销售账号：扣销售月额度，按次扣账户余额' },
+  { key: 'baseline',         apiKey: 'baseline',           authScope: 'sales', salesQuotaKey: 'baseline',  group: '售前规划',       name: '基线 API',           path: '/v1/geo/baseline/check',      mode: 'unit',   unit: '次', defaultCents: 1500, desc: '须登录销售账号：扣销售月额度，按次扣账户余额' },
+  { key: 'presales',         apiKey: 'diagnosis',          authScope: 'sales', salesQuotaKey: 'diagnosis', group: '售前规划',       name: '诊断报告 API',       path: '/v1/geo/report/diagnosis',    mode: 'unit',   unit: '份', defaultCents: 2500, desc: '须登录销售账号：扣销售月额度，按份扣账户余额' },
   { key: 'kbMarketing',      apiKey: 'kb_marketing',       authScope: 'order', orderQuotaKey: 'kbMarketing', group: '知识底座',     name: '企业营销知识库 API', path: '/v1/geo/knowledge/marketing', mode: 'unit',   unit: '次', defaultCents: 400,  desc: '须登录已授权订单账号：扣本单套餐额度 ¥0，超额走套餐扩容' },
   { key: 'kwExpand',         apiKey: 'kw_expand',          authScope: 'order', orderQuotaKey: 'kwExpand',    group: '内容生产与分发', name: '生词 API',           path: '/v1/geo/keywords/expand',     mode: 'unit',   unit: '次', defaultCents: 200,  desc: '须登录已授权订单账号：扣本单套餐额度 ¥0，超额走套餐扩容' },
   { key: 'articles',         apiKey: 'content_gen',        authScope: 'order', orderQuotaKey: 'articles',    group: '内容生产与分发', name: '生文 API',           path: '/v1/geo/content/generate',    mode: 'unit',   unit: '篇', defaultCents: 350,  desc: '须登录已授权订单账号：扣本单套餐额度 ¥0，超额走套餐扩容' },
@@ -16,7 +16,7 @@ const GLOBAL_API_PRICE_ITEMS = Object.freeze([
   { key: 'videoGen',         apiKey: 'video_gen',          authScope: 'order', orderQuotaKey: 'videoGen',    group: '内容生产与分发', name: '生视频 API',         path: '/v1/geo/content/video',       mode: 'unit',   unit: '条', defaultCents: 1500, desc: '须登录已授权订单账号：扣本单套餐额度 ¥0，超额走套餐扩容' },
   { key: 'sourceSpend',      apiKey: 'source_pub',         authScope: 'order',                              group: '内容生产与分发', name: '发文（信源）API',     path: '/v1/geo/source/publish',      mode: 'factor', unit: '倍', defaultCents: 120,  desc: '须登录已授权订单账号：按媒体标价从本单信源余额实扣' },
   { key: 'crawlCount',       apiKey: 'crawler',            authScope: 'order', orderQuotaKey: 'crawl',       group: '监测复盘',       name: '爬虫 API',           path: '/v1/geo/crawler/rank',        mode: 'unit',   unit: '次', defaultCents: 200,  desc: '须登录已授权订单账号：扣本单套餐额度 ¥0（不返回爬虫明细数据）' },
-  { key: 'afterSalesReport', apiKey: 'after_sales_report', authScope: 'order',                              group: '监测复盘',       name: '售后报告 API',       path: '/v1/geo/report/after-sales',  mode: 'unit',   unit: '份', defaultCents: 2500, desc: '须登录已授权订单账号：同交付报告，按份扣代理商余额' },
+  { key: 'afterSalesReport', apiKey: 'after_sales_report', authScope: 'order',                              group: '监测复盘',       name: '售后报告 API',       path: '/v1/geo/report/after-sales',  mode: 'unit',   unit: '份', defaultCents: 2500, desc: '须登录已授权订单账号：同交付报告，按份扣账户余额' },
   { key: 'weeklyReport',     apiKey: 'weekly_report',      authScope: 'order',                              group: '监测复盘',       name: '周报 API',           path: '/v1/geo/report/weekly',       mode: 'free',   unit: '份', defaultCents: 0,    desc: '须登录已授权订单账号：不单独收费 ¥0，随爬虫计费' }
 ]);
 
@@ -69,7 +69,7 @@ const DEFAULT_GLOBAL_SKU_CONFIG = Object.freeze({
 
 const DEFAULT_GLOBAL_DOMAIN_CFGS = Object.freeze({
   'OEM-001': {
-    source: '代理商自有',
+    source: '自有域名',
     domain: 'geo.gansudaily-360.cn',
     status: '已部署生效',
     httpsEnabled: true,
@@ -87,7 +87,7 @@ const DEFAULT_GLOBAL_DOMAIN_CFGS = Object.freeze({
     note: '已完成域名采购，待 DNS CNAME 生效并签发 SSL 证书'
   },
   'OEM-003': {
-    source: '代理商自有',
+    source: '自有域名',
     domain: '',
     status: '未配置',
     httpsEnabled: false,
@@ -100,7 +100,7 @@ const DEFAULT_GLOBAL_DOMAIN_CFGS = Object.freeze({
 // 统一遵循「API 调用须登录订单账号或销售账号，与网页端共用同一套额度与扣费逻辑」
 const SEED_PARTNER_API_LOGS = Object.freeze({
   'OEM-001': [
-    { id: 'REQ-883120', accountType: 'order', orderId: 'GEO-261107', customer: '远山智能', version: '服务版', modKey: 'after_sales_report', mod: '售后报告 API', path: '/v1/geo/report/after-sales', billingMode: '按份收费', quotaNote: '扣代理商余额', callTime: '2026-12-03 11:18:10', billTime: '2026-12-03 11:18:12', ms: 1850, status: 200, qty: '1 份', cost: 25.00, after: 18615.00 },
+    { id: 'REQ-883120', accountType: 'order', orderId: 'GEO-261107', customer: '远山智能', version: '服务版', modKey: 'after_sales_report', mod: '售后报告 API', path: '/v1/geo/report/after-sales', billingMode: '按份收费', quotaNote: '扣账户余额', callTime: '2026-12-03 11:18:10', billTime: '2026-12-03 11:18:12', ms: 1850, status: 200, qty: '1 份', cost: 25.00, after: 18615.00 },
     { id: 'REQ-883108', accountType: 'order', orderId: 'GEO-261107', customer: '远山智能', version: '服务版', modKey: 'source_pub', mod: '发文（信源）API', path: '/v1/geo/source/publish', billingMode: '订单信源余额', quotaNote: '扣本单信源余额', callTime: '2026-12-03 09:45:21', billTime: '2026-12-03 09:45:23', ms: 610, status: 200, qty: '1 篇', cost: 48.00, after: 18640.00 },
     { id: 'REQ-883095', accountType: 'order', orderId: 'GEO-261107', customer: '远山智能', version: '服务版', modKey: 'content_gen', mod: '生文 API', path: '/v1/geo/content/generate', billingMode: '套餐额度抵扣', quotaNote: '扣套餐 1 篇（余 48）', callTime: '2026-12-02 16:40:12', billTime: '2026-12-02 16:40:14', ms: 1540, status: 200, qty: '1 篇', cost: 0.00, after: 18640.00 },
     { id: 'REQ-883082', accountType: 'order', orderId: 'GEO-261104', customer: '知禾软件', version: '工具版', modKey: 'crawler', mod: '爬虫 API', path: '/v1/geo/crawler/rank', billingMode: '套餐额度抵扣', quotaNote: '扣套餐 1 次（余 18）', callTime: '2026-12-02 14:22:08', billTime: '2026-12-02 14:22:09', ms: 310, status: 200, qty: '1 次', cost: 0.00, after: 18640.00 },
@@ -117,7 +117,7 @@ const SEED_PARTNER_API_LOGS = Object.freeze({
     { id: 'REQ-882712', accountType: 'order', orderId: 'GEO-261104', customer: '知禾软件', version: '工具版', modKey: 'kw_expand', mod: '生词 API', path: '/v1/geo/keywords/expand', billingMode: '套餐额度抵扣', quotaNote: '扣套餐 1 次（余 22）', callTime: '2026-11-16 10:18:47', billTime: '2026-11-16 10:18:48', ms: 445, status: 200, qty: '1 次', cost: 0.00, after: 18688.00 }
   ],
   'OEM-002': [
-    { id: 'REQ-771208', accountType: 'order', orderId: 'GEO-261092', customer: '恒拓精密', version: '服务版', modKey: 'after_sales_report', mod: '售后报告 API', path: '/v1/geo/report/after-sales', billingMode: '按份收费', quotaNote: '扣代理商余额', callTime: '2026-12-02 15:40:12', billTime: '2026-12-02 15:40:14', ms: 1790, status: 200, qty: '1 份', cost: 25.00, after: 3825.00 },
+    { id: 'REQ-771208', accountType: 'order', orderId: 'GEO-261092', customer: '恒拓精密', version: '服务版', modKey: 'after_sales_report', mod: '售后报告 API', path: '/v1/geo/report/after-sales', billingMode: '按份收费', quotaNote: '扣账户余额', callTime: '2026-12-02 15:40:12', billTime: '2026-12-02 15:40:14', ms: 1790, status: 200, qty: '1 份', cost: 25.00, after: 3825.00 },
     { id: 'REQ-771195', accountType: 'order', orderId: 'GEO-261092', customer: '恒拓精密', version: '服务版', modKey: 'source_pub', mod: '发文（信源）API', path: '/v1/geo/source/publish', billingMode: '订单信源余额', quotaNote: '扣本单信源余额', callTime: '2026-12-02 11:20:05', billTime: '2026-12-02 11:20:07', ms: 590, status: 200, qty: '1 篇', cost: 48.00, after: 3850.00 },
     { id: 'REQ-771182', accountType: 'order', orderId: 'GEO-261091', customer: '澜桥仪器', version: '工具版', modKey: 'kb_marketing', mod: '企业营销知识库 API', path: '/v1/geo/knowledge/marketing', billingMode: '套餐额度抵扣', quotaNote: '扣套餐 1 次（余 5）', callTime: '2026-12-01 16:08:30', billTime: '2026-12-01 16:08:31', ms: 610, status: 200, qty: '1 次', cost: 0.00, after: 3850.00 },
     { id: 'REQ-771164', accountType: 'sales', orderId: 'SALES-姚琪', customer: '销售账号 · 姚琪', version: '销售账号', modKey: 'baseline', mod: '基线 API', path: '/v1/geo/baseline/check', billingMode: '销售月额度实扣', quotaNote: '姚琪月额度 +1', callTime: '2026-12-01 10:35:18', billTime: '2026-12-01 10:35:20', ms: 1420, status: 200, qty: '1 次', cost: 15.00, after: 3850.00 },
@@ -292,7 +292,7 @@ function getGlobalDomainMap() {
       for (const [pid, cfg] of Object.entries(raw)) {
         if (!cfg || typeof cfg !== 'object') continue;
         const def = base[pid] || {
-          source: '代理商自有',
+          source: '自有域名',
           domain: '',
           status: '未配置',
           httpsEnabled: false,
@@ -304,7 +304,7 @@ function getGlobalDomainMap() {
         base[pid] = {
           ...def,
           ...cfg,
-          source: cfg.source || def.source || '代理商自有',
+          source: cfg.source || def.source || '自有域名',
           status: st
         };
       }
@@ -316,7 +316,7 @@ function getGlobalDomainMap() {
 function getGlobalDomainCfg(pid) {
   const map = getGlobalDomainMap();
   return map[pid] || {
-    source: '代理商自有',
+    source: '自有域名',
     domain: '',
     status: '未配置',
     httpsEnabled: false,

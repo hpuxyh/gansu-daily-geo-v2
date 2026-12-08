@@ -41,7 +41,7 @@ document.addEventListener('click', event => {
     const today = localOrderDate();
     const fee = getDeliveryReportFee();
     openDialog('生成交付报告草稿', `<form id="deliveryGenerate">
-      <p>订单 ${esc(curOrderId())} · 生成一份草稿扣代理商余额 ¥${fee.toFixed(2)}。同一周期已有报告可免费继续编辑或查看。</p>
+      <p>订单 ${esc(curOrderId())} · 生成一份草稿扣账户余额 ¥${fee.toFixed(2)}。同一周期已有报告可免费继续编辑或查看。</p>
       <label class="form-field">报告开始日期<input type="date" name="start" value="${today.slice(0, 7)}-01" max="${today}" required></label>
       <label class="form-field">报告结束日期<input type="date" name="end" value="${today}" max="${today}" required></label>
       <button class="btn primary">确认生成 · ¥${fee.toFixed(2)}</button></form>`);

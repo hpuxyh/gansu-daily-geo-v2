@@ -1,15 +1,29 @@
 /* ==========================================================================
-   甘肃日报（甘溯 · 可信GEO）× 360 联合品牌 Logo 极简一体化布局
-   去白框、去贴纸感、左对齐秩序感、消除顶壳与侧栏重复叠放
+   甘肃日报 × 甘溯可信GEO × 360 联合品牌 Logo 极简一体化布局
+   纯矢量甘肃日报报头领衔，无白框、左对齐秩序感、清晰锐利无文字瑕疵
    ========================================================================== */
 
-/* 1. 顶壳精简品牌标识（不与下方侧栏双 Logo 叠罗汉） */
+/* 1. 顶壳精简品牌标识（甘肃日报官方矢量报头 + 甘溯可信GEO） */
 .suite-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: linear-gradient(135deg, #63BCE2, #2B90C4);
   box-shadow: 0 0 0 3px rgba(140, 203, 231, 0.32);
+  flex-shrink: 0;
+}
+.suite-gsdaily {
+  height: 22px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.suite-sep {
+  width: 1px;
+  height: 14px;
+  background: rgba(74, 137, 168, 0.3);
   flex-shrink: 0;
 }
 .suite-sub-tag {
@@ -28,10 +42,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
-  padding: 0 11px;
+  height: 36px;
+  padding: 0 12px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   box-shadow: 0 2px 10px rgba(15, 55, 80, 0.14);
   flex-shrink: 0;
@@ -42,23 +56,24 @@
   object-fit: contain;
   flex-shrink: 0;
 }
-.co-brand-pill .co-logo-gansu { height: 23px; }
-.co-brand-pill .co-logo-360 { height: 24px; }
+.co-brand-pill .co-logo-gsdaily { height: 24px; margin-top: 1px; }
+.co-brand-pill .co-logo-gansu { height: 22px; }
+.co-brand-pill .co-logo-360 { height: 23px; }
 .co-brand-pill .co-brand-sep {
   width: 1px;
   height: 15px;
-  background: rgba(20, 74, 102, 0.18);
+  background: rgba(20, 74, 102, 0.2);
   flex-shrink: 0;
 }
 
-/* 3. 01～07 全链路侧栏：无白框、透明悬浮、严格左对齐一体化联合品牌头 */
+/* 3. 01～07 全链路侧栏：无白框、左对齐、三标均衡一体化联合品牌头 */
 .sidebar .brand.co-brand-stack,
 #sidebar .brand.co-brand-stack {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
-  gap: 9px !important;
-  padding: 4px 10px 16px !important;
+  gap: 10px !important;
+  padding: 4px 8px 15px !important;
   margin: 0 0 10px !important;
   border-bottom: 1px solid rgba(140, 203, 231, 0.36) !important;
   text-decoration: none !important;
@@ -68,36 +83,40 @@
 #sidebar .brand.co-brand-stack .mountain {
   display: none !important;
 }
-/* 彻底去除生硬白框贴纸，透明直出，左边缘与标题/导航严格对齐 */
+/* 彻底去除生硬白框贴纸与多余阴影，保持矢量与印章边缘干脆锐利 */
 .co-brand-logos {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 11px;
+  gap: 8px;
   padding: 2px 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
+  max-width: 100%;
 }
 .co-brand-logos img {
   display: block;
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
+  image-rendering: -webkit-optimize-contrast;
+}
+.co-brand-logos .co-logo-gsdaily {
+  height: 31px;
+  margin-top: 2px;
 }
 .co-brand-logos .co-logo-gansu {
-  height: 34px;
-  filter: drop-shadow(0 2px 4px rgba(18, 72, 98, 0.14));
+  height: 29px;
 }
 .co-brand-logos .co-logo-360 {
-  height: 35px;
-  filter: drop-shadow(0 1px 3px rgba(18, 72, 98, 0.08));
+  height: 30px;
 }
 .co-brand-logos .co-brand-sep {
   width: 1px;
-  height: 20px;
-  background: linear-gradient(180deg, rgba(74, 137, 168, 0.05), rgba(74, 137, 168, 0.36), rgba(74, 137, 168, 0.05));
+  height: 18px;
+  background: linear-gradient(180deg, rgba(74, 137, 168, 0.08), rgba(74, 137, 168, 0.34), rgba(74, 137, 168, 0.08));
   flex-shrink: 0;
 }
 .co-brand-meta {
@@ -117,20 +136,22 @@
 .co-brand-meta-text b,
 .co-brand-meta-text strong {
   font-size: 15px !important;
-  font-weight: 720 !important;
-  line-height: 1.25 !important;
-  letter-spacing: -0.01em !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
   color: #111827 !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  -webkit-font-smoothing: antialiased;
 }
 .co-brand-meta-text small {
   font-size: 11px !important;
-  line-height: 1.35 !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
   color: #64748B !important;
   margin-top: 2px !important;
-  letter-spacing: 0.02em !important;
+  letter-spacing: 0.01em !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -143,7 +164,7 @@ body[data-sidebar-theme="dark"] #sidebar .brand.co-brand-stack {
 body[data-sidebar-theme="dark"] #sidebar .brand.co-brand-stack .co-brand-logos {
   padding: 6px 10px !important;
   border-radius: 10px !important;
-  background: rgba(255, 255, 255, 0.94) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
 }
 body[data-sidebar-theme="dark"] #sidebar .brand.co-brand-stack .co-brand-meta-text strong {
   color: #ffffff !important;
@@ -152,27 +173,31 @@ body[data-sidebar-theme="dark"] #sidebar .brand.co-brand-stack .co-brand-meta-te
   color: #94a3b8 !important;
 }
 
-/* 4. 代理商「客户端设置」迷你实时预览框双 Logo（同样去白框左对齐） */
+/* 4. 管理后台「客户端设置」迷你实时预览框联合 Logo */
 .co-brand-mini {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 0 4px;
+  gap: 5px;
+  padding: 0 0 5px;
+  max-width: 100%;
 }
 .co-brand-mini img {
   display: block;
   width: auto;
   object-fit: contain;
+  flex-shrink: 0;
 }
-.co-brand-mini .co-logo-gansu { height: 17px; }
-.co-brand-mini .co-logo-360 { height: 17px; }
+.co-brand-mini .co-logo-gsdaily { height: 17px; margin-top: 1px; }
+.co-brand-mini .co-logo-gansu { height: 16px; }
+.co-brand-mini .co-logo-360 { height: 16px; }
 .co-brand-mini .co-brand-sep {
   width: 1px;
-  height: 11px;
+  height: 10px;
   background: rgba(74, 137, 168, 0.3);
+  flex-shrink: 0;
 }
 
-/* 5. 销售系统全屏诊断报告封面双 Logo 条 */
+/* 5. 销售系统全屏诊断报告封面联合 Logo 条 */
 .spro-diag-cobrand {
   display: flex;
   align-items: center;
@@ -193,13 +218,16 @@ body[data-sidebar-theme="dark"] #sidebar .brand.co-brand-stack .co-brand-meta-te
   display: block;
   width: auto;
   object-fit: contain;
+  flex-shrink: 0;
 }
-.co-brand-topbar-badge .co-logo-gansu { height: 22px; }
-.co-brand-topbar-badge .co-logo-360 { height: 22px; }
+.co-brand-topbar-badge .co-logo-gsdaily { height: 22px; margin-top: 1px; }
+.co-brand-topbar-badge .co-logo-gansu { height: 21px; }
+.co-brand-topbar-badge .co-logo-360 { height: 21px; }
 .co-brand-topbar-badge .co-brand-sep {
   width: 1px;
-  height: 14px;
+  height: 13px;
   background: rgba(74, 137, 168, 0.3);
+  flex-shrink: 0;
 }
 @media (max-width: 960px) {
   .co-brand-topbar-badge {

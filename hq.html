@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信");};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/溯源可[行信]/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/溯源可[行信]/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
+<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信").replace(/代理商划拨/g,"平台划拨").replace(/代理商自有/g,"自有域名").replace(/代理商调额/g,"管理员调额").replace(/代理商后台/g,"管理后台").replace(/代理商管理员/g,"平台管理员").replace(/代理商工作台/g,"运营工作台").replace(/"元宝"/g,'"千问"');};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/(溯源可[行信]|代理商(划拨|自有|调额|后台|管理员|工作台)|"元宝")/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/(溯源可[行信]|代理商(划拨|自有|调额|后台|管理员|工作台))/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="./assets-brand/logo-gansu.png">
 <title>甘溯可信GEO · 甘肃日报×360 · 超管后台</title>
@@ -1417,7 +1417,9 @@ dd {
   <aside class="sidebar">
     <a class="brand co-brand-stack" href="#partners">
       <span class="mark" id="brandMark" aria-hidden="true">G</span>
-      <div class="co-brand-logos" aria-label="甘溯可信GEO × 360">
+      <div class="co-brand-logos" aria-label="甘肃日报 × 甘溯可信GEO × 360">
+        <img class="co-logo-gsdaily" src="./assets-brand/logo-gansu-daily.svg" alt="甘肃日报">
+        <span class="co-brand-sep" aria-hidden="true"></span>
         <img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO">
         <span class="co-brand-sep" aria-hidden="true"></span>
         <img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360">
@@ -1430,7 +1432,7 @@ dd {
     <div class="side-foot"><div><span class="side-avatar" id="accountMark" aria-hidden="true">超</span><span><b id="account"></b><small>已登录</small></span></div></div>
   </aside>
   <div>
-    <header class="topbar"><span class="path"><span class="co-brand-topbar-badge" aria-label="甘溯可信GEO × 360"><img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360"></span><span class="path-label">超级管理员后台</span><span class="path-sep" aria-hidden="true">›</span><b id="crumb"></b></span><div id="toolbar" class="actions"></div></header>
+    <header class="topbar"><span class="path"><span class="co-brand-topbar-badge" aria-label="甘肃日报 × 甘溯可信GEO × 360"><img class="co-logo-gsdaily" src="./assets-brand/logo-gansu-daily.svg" alt="甘肃日报"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360"></span><span class="path-label">超级管理员后台</span><span class="path-sep" aria-hidden="true">›</span><b id="crumb"></b></span><div id="toolbar" class="actions"></div></header>
     <main id="main"></main>
   </div>
 </div>
@@ -1627,7 +1629,7 @@ function openDomainDeployModal(p) {
     </div>
     <form id="hqDomainDeploy" data-id="${esc(p.id)}">
       <div class="form-grid">
-        <label>域名来源<select name="source">${options(['代理商自有','总部代购'], d.source || '代理商自有')}</select></label>
+        <label>域名来源<select name="source">${options(['自有域名','总部代购'], d.source === '总部代购' ? '总部代购' : '自有域名')}</select></label>
         <label>映射状态<select name="status">${options(['未配置','待解析验证','已部署生效'], d.status)}</select></label>
         <label class="wide">代理商专属映射主域名<input name="domain" value="${esc(d.domain)}" placeholder="例如：geo.partner.com（留空表示清除映射）" maxlength="80"></label>
         <label class="wide">托管集群 CNAME 目标<input name="cnameTarget" value="${esc(d.cnameTarget)}" placeholder="例如：oem-01.geo-cloud-edge.cn" maxlength="90" required></label>
@@ -1960,7 +1962,7 @@ function domainMappingRows() {
       : `<span class="muted">暂未绑定独立域名</span>`;
     return [
       `<b>${esc(p.name)}</b><br><small class="muted">${esc(p.id)} · ${esc(p.brand)}</small>`,
-      badge(d.source || '代理商自有', (d.source === '总部代购') ? 'blue' : ''),
+      badge(d.source === '总部代购' ? '总部代购' : '自有域名', (d.source === '总部代购') ? 'blue' : ''),
       domainHtml,
       `<span class="api-path-code">${esc(d.cnameTarget)}</span>`,
       `${badge(d.status, stTone)}<br><small class="muted">${d.httpsEnabled ? '🔒 HTTPS 已开启' : '未开启 HTTPS'}</small>`,
@@ -2598,7 +2600,7 @@ document.addEventListener('submit', e => {
     e.preventDefault();
     const fd = new FormData(e.target);
     const pid = e.target.dataset.id;
-    const source = String(fd.get('source') || '代理商自有');
+    const source = String(fd.get('source') || '自有域名');
     const domain = String(fd.get('domain') || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '').toLowerCase();
     if (domain && !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(domain)) {
       toast('请输入合法的映射主域名，例如 geo.partner.com');

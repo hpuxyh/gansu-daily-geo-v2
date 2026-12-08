@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN" class="suite-root">
 <head>
-<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信");};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/溯源可[行信]/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/溯源可[行信]/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
+<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信").replace(/代理商划拨/g,"平台划拨").replace(/代理商自有/g,"自有域名").replace(/代理商调额/g,"管理员调额").replace(/代理商后台/g,"管理后台").replace(/代理商管理员/g,"平台管理员").replace(/代理商工作台/g,"运营工作台").replace(/"元宝"/g,'"千问"');};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/(溯源可[行信]|代理商(划拨|自有|调额|后台|管理员|工作台)|"元宝")/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/(溯源可[行信]|代理商(划拨|自有|调额|后台|管理员|工作台))/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="./assets-brand/logo-gansu.png">
@@ -62,13 +62,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; font: 13px/1.4 var(--fon
 <div class="suite-shell">
   <header class="suite-dock">
     <div class="suite-brand">
-      <span class="suite-dot" aria-hidden="true"></span>
+      <img class="suite-gsdaily" src="./assets-brand/logo-gansu-daily.svg" alt="甘肃日报"><span class="suite-sep" aria-hidden="true"></span>
       <b style="font-size:13px">甘溯可信GEO</b>
       <span class="suite-sub-tag">甘肃日报×360</span>
     </div>
     <div class="suite-tabs" role="tablist">
       <button class="suite-tab" role="tab" data-key="hq" data-src="./hq.html" data-hash="#partners" aria-selected="false"><i>01</i>超管后台</button>
-      <button class="suite-tab" role="tab" data-key="partner" data-src="./partner.html" data-hash="#customers" aria-selected="true"><i>02</i>代理商后台</button>
+      <button class="suite-tab" role="tab" data-key="partner" data-src="./partner.html" data-hash="#customers" aria-selected="true"><i>02</i>管理后台</button>
       <button class="suite-tab" role="tab" data-key="sales" data-src="./sales.html" data-hash="" aria-selected="false"><i>03</i>销售系统</button>
       <button class="suite-tab" role="tab" data-key="optimizer" data-src="./optimizer.html" data-hash="" aria-selected="false"><i>04</i>优化师系统</button>
       <button class="suite-tab" role="tab" data-key="client-service-opt" data-src="./oem-svc-opt.html" data-hash="" aria-selected="false"><i>05</i>服务版·优化师端</button>
@@ -76,7 +76,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; font: 13px/1.4 var(--fon
       <button class="suite-tab" role="tab" data-key="client-tool" data-src="./oem-tool.html" data-hash="" aria-selected="false"><i>07</i>工具版·客户端</button>
     </div>
     <div class="suite-right">
-      <select class="suite-tenant" id="suiteTenant" aria-label="切换代理商视角" title="切换当前查看的代理商视角"></select>
+      <select class="suite-tenant" id="suiteTenant" aria-label="切换运营主体视角" title="切换当前查看的运营主体视角"></select>
       <a class="suite-open" id="suiteOpen" href="./partner.html#customers" target="_blank" rel="noopener">独立窗口 ↗</a>
     </div>
   </header>

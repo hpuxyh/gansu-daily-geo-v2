@@ -354,3 +354,97 @@ body article[data-metric]:hover {
   box-shadow: none !important;
   border-color: #E8ECF1 !important;
 }
+
+/* ==========================================================================
+   v6 平台完整展示（千问、豆包、DeepSeek）+ 获客旅程文字防遮挡 + 配色统一补丁
+   ========================================================================== */
+.gs-ai-plat-bar {
+  margin-left: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.gs-ai-plat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #F3F9FD;
+  border: 1px solid #D7E8F3;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.gs-ai-plat-pill .lite-weekly-ai-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 11px !important;
+  font-weight: 550 !important;
+  color: #334155 !important;
+  line-height: 16px !important;
+}
+.gs-ai-plat-pill .lite-weekly-ai-brand img {
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 3px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+}
+.gs-ai-plat-pill .lite-weekly-ai-brand > span { display: none !important; }
+.gs-ai-plat-pill { gap: 4px; }
+.gs-ai-plat-name { font-size: 11px; font-weight: 550; color: #334155; white-space: nowrap; }
+
+/* 消除词条收录明细筛选区残余紫色选中胶囊，统一收归天青主色 */
+[class*="bg-[#7453f8]"],
+[class*="bg-[#6c4ef6]"],
+[class*="bg-[#5b46f6]"] {
+  background-color: #2A7FB0 !important;
+  border-color: #2A7FB0 !important;
+  color: #ffffff !important;
+}
+[class*="text-[#7453f8]"],
+[class*="text-[#6c4ef6]"] {
+  color: #2A7FB0 !important;
+}
+
+/* 营销知识库节点标题防孤字折行 */
+.ant-card-body h4,
+.ant-card-body h5,
+[class*="graph"] h4,
+[class*="graph"] h5 {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================================================
+   v6.1 OEM 三阶段获客旅程看板原生 Grid 精确布局 + 天青 Tab 激活色统一
+   ========================================================================== */
+.gs-journey-stages {
+  display: grid !important;
+  grid-template-columns: 23% 32% 35% !important;
+  column-gap: 5% !important;
+  row-gap: 0 !important;
+}
+.gs-journey-grid {
+  display: grid !important;
+  grid-template-columns: 23% 32% 35% !important;
+  column-gap: 5% !important;
+}
+/* 效果总览 / 创作总览 激活态紫线统一收归天青主色 */
+.ant-tabs-ink-bar,
+[class*="border-[#7453f8]"],
+[class*="after:bg-[#7453f8]"],
+[class*="bg-[#6c4ef6]"] {
+  border-color: #2A7FB0 !important;
+}
+.ant-tabs-ink-bar {
+  background: #2A7FB0 !important;
+}
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #2A7FB0 !important;
+}

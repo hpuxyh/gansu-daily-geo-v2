@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信");};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/溯源可[行信]/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/溯源可[行信]/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
+<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信").replace(/代理商划拨/g,"平台划拨").replace(/代理商自有/g,"自有域名").replace(/代理商调额/g,"管理员调额").replace(/代理商后台/g,"管理后台").replace(/代理商管理员/g,"平台管理员").replace(/代理商工作台/g,"运营工作台").replace(/"元宝"/g,'"千问"');};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/(溯源可[行信]|代理商(划拨|自有|调额|后台|管理员|工作台)|"元宝")/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/(溯源可[行信]|代理商(划拨|自有|调额|后台|管理员|工作台))/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="./assets-brand/logo-gansu.png">
 <title>甘溯可信GEO · 甘肃日报×360 · 优化师系统</title>
@@ -1497,7 +1497,9 @@ dd {
   <aside class="sidebar">
     <a class="brand co-brand-stack" href="#overview">
       <span class="mark" id="brandMark" aria-hidden="true">青</span>
-      <div class="co-brand-logos" aria-label="甘溯可信GEO × 360">
+      <div class="co-brand-logos" aria-label="甘肃日报 × 甘溯可信GEO × 360">
+        <img class="co-logo-gsdaily" src="./assets-brand/logo-gansu-daily.svg" alt="甘肃日报">
+        <span class="co-brand-sep" aria-hidden="true"></span>
         <img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO">
         <span class="co-brand-sep" aria-hidden="true"></span>
         <img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360">
@@ -1510,7 +1512,7 @@ dd {
     <div class="side-foot"><div><span class="side-avatar" id="accountMark" aria-hidden="true">管</span><span><b id="account"></b><small>已登录</small></span></div></div>
   </aside>
   <div>
-    <header class="topbar"><span class="path"><span class="co-brand-topbar-badge" aria-label="甘溯可信GEO × 360"><img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360"></span><span class="path-label">优化师系统</span><span class="path-sep" aria-hidden="true">›</span><b id="crumb"></b></span><div id="toolbar" class="actions"></div></header>
+    <header class="topbar"><span class="path"><span class="co-brand-topbar-badge" aria-label="甘肃日报 × 甘溯可信GEO × 360"><img class="co-logo-gsdaily" src="./assets-brand/logo-gansu-daily.svg" alt="甘肃日报"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360"></span><span class="path-label">优化师系统</span><span class="path-sep" aria-hidden="true">›</span><b id="crumb"></b></span><div id="toolbar" class="actions"></div></header>
     <main id="main"></main>
   </div>
 </div>
@@ -1637,7 +1639,7 @@ const tenantName = !portalRole ? portalParams.get('agency') : '';
 const tenantStatus = !portalRole ? portalParams.get('state') : '';
 const hqPreview = !portalRole && Boolean(tenantName) && portalParams.get('entry')==='hq';
 const storageKey = tenantId==='OEM-001' ? 'gsrb2-geo-oem-partner-v9' : 'gsrb2-geo-oem-partner-v9-'+tenantId;
-const initial = tenantFixtures[tenantId] || {brand:tenantName||'代理商',color:'#1664ff',people:[],orders:[]};
+const initial = tenantFixtures[tenantId] || {brand:tenantName||'平台',color:'#1664ff',people:[],orders:[]};
 function portalSnapshot() {
   try {
     const snapshot = JSON.parse(decodeURIComponent(location.hash.slice(1)));
@@ -1726,7 +1728,7 @@ function overview() {
     return `<div class="list-row"><div style="flex:1"><div class="section-head" style="margin-bottom:5px"><span>${s}</span><b>${count}</b></div>
       <div class="bar"><i style="width:${count/(data.orders.length||1)*100}%"></i></div></div></div>`;
   }).join('');
-  const context = tenantName ? tenantName+' · '+tenantId+(tenantStatus?' · '+tenantStatus:'') : 'GEO · 代理商工作台';
+  const context = tenantName ? tenantName+' · '+tenantId+(tenantStatus?' · '+tenantStatus:'') : 'GEO · 运营工作台';
   return cover('经营看板',context,'查看订单、交付进度和待办事项。',btn('add-order','＋ 新建订单','',true))+
     `<div class="metrics">${stats.join('')}</div><div class="split">
     <section class="panel pad">${section('服务状态分布',link('customers','客户管理'))}${progress}</section>
@@ -1896,7 +1898,7 @@ function openOptIntakeModal(order) {
     </form>
   `);
 }
-const DEFAULT_ORDER_PLATFORMS = ['Deepseek', '豆包', '元宝'];
+const DEFAULT_ORDER_PLATFORMS = ['千问', '豆包', 'DeepSeek'];
 function getOrderPlatforms(o) {
   return Array.isArray(o?.platforms) && o.platforms.length ? o.platforms : [...DEFAULT_ORDER_PLATFORMS];
 }
@@ -2072,13 +2074,13 @@ function render() {
     ({detection:'在榜/掉榜检测',projects:'我的优化项目'})[portalView];
   $('#crumb').textContent = portalRole ? (portalTitle || '我的优化项目') : groups.flatMap(g=>g[1]).find(item=>item[0]===page)[2];
   $('#brand').textContent = data.brand;
-  document.title = data.brand+(portalRole?' · '+portalRole+'系统':' · 代理商后台');
+  document.title = data.brand+(portalRole?' · '+portalRole+'系统':' · 管理后台');
   if (data.color) {
     document.documentElement.style.setProperty('--tenant-color', data.color);
     document.documentElement.style.setProperty('--blue', data.color);
   }
   $('#brandMark').textContent = Array.from(data.brand)[0];
-  $('#account').textContent = account || '代理商管理员';
+  $('#account').textContent = account || '平台管理员';
   $('#accountMark').textContent = account ? Array.from(account)[0] : '管';
   const switcher = portalRole==='优化师' && data.allOptimizers.length > 1
     ? `<label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)">当前优化师：<select id="switchOptAccount" style="min-height:32px;padding:3px 26px 3px 9px;font-size:12.5px">${options(data.allOptimizers.map(p=>p.name), portalAccount)}</select></label>`
@@ -2152,7 +2154,7 @@ function editOrder(o) {
         <div class="opt-quota-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
           ${quotaCards}
         </div>
-        <div class="opt-quota-foot">榜单状态（${esc(o.rank)}）由后台爬虫自动同步，不可手动修改；套餐额度耗尽后请由代理商管理员在「账户与费用 → 各订单消费与调额」购买扩容包。</div>
+        <div class="opt-quota-foot">榜单状态（${esc(o.rank)}）由后台爬虫自动同步，不可手动修改；套餐额度耗尽后请由平台管理员在「账户与费用 → 各订单消费与调额」购买扩容包。</div>
       </div>
 
       <hr class="opt-divider">
@@ -2207,7 +2209,7 @@ const updates = {
   editOrder(values,id) {
     const order = data.orders.find(o => o.id === id);
     if (!order) return '未找到订单';
-    if (!order.owner) return '请先由代理商分配优化师';
+    if (!order.owner) return '请先由管理员分配优化师';
     if (!statuses.includes(values.service)) return '请选择有效的服务状态';
     order.service = values.service;
   },
@@ -2249,7 +2251,7 @@ document.addEventListener('submit',event=>{
   } else stored = save(storageKey,data);
   if ($('#dialog').open) $('#dialog').close();
   render();
-  toast(stored?'已保存并同步至代理商后台':'已更新本次预览');
+  toast(stored?'已保存并同步至管理后台':'已更新本次预览');
 });
 if (portalRole) $('.brand').removeAttribute('href');
 document.addEventListener('click',event=>{
@@ -2306,7 +2308,7 @@ function consumeOrderCrawlQuota(orderId, count = 1, dryRun = false) {
   if (used + n > lim) {
     return {
       ok: false, used, limit: lim, remain: Math.max(0, lim - used),
-      msg: `订单 ${orderId} 爬虫套餐额度不足（已用 ${used}/${lim} 次，本次需 ${n} 次），请联系代理商管理员在「账户与费用 → 各订单消费与调额」购买爬虫扩容包。`
+      msg: `订单 ${orderId} 爬虫套餐额度不足（已用 ${used}/${lim} 次，本次需 ${n} 次），请联系平台管理员在「账户与费用 → 各订单消费与调额」购买爬虫扩容包。`
     };
   }
   const nextUsed = used + n;
@@ -2382,27 +2384,27 @@ document.addEventListener('change', e => {
 window.addEventListener('storage',()=>render());
 addEventListener('hashchange',render);
 
-const DET_PLATFORMS = ['DeepSeek','豆包','通义千问','元宝','Kimi'];
-const DET_PLAT_CLASS = { 'DeepSeek':'plat-ds', '豆包':'plat-db', '通义千问':'plat-ty', '元宝':'plat-yb', 'Kimi':'plat-km' };
+const DET_PLATFORMS = ['千问','豆包','DeepSeek'];
+const DET_PLAT_CLASS = { '千问':'plat-ty', '豆包':'plat-db', 'DeepSeek':'plat-ds' };
 const detectionKey = 'gsrb2-geo-oem-kw-detect-v1-' + tenantId;
 const defaultKwDetections = [
   // OEM-001 · 许澄 · 远山智能 (GEO-261107)
   { uid:'KD-101', orderId:'GEO-261107', customer:'远山智能', keyword:'工业视觉检测系统哪家好', wordType:'选型词', platform:'DeepSeek', rank:'在榜', position:'第 2 位', change:'稳定在榜', checkedAt:'2026-11-19 14:20', snippet:'在工业视觉检测与外观缺陷质检领域，国内表现突出的厂商包括：1. 海康机器人；2. 【远山智能】（专注于高精度 3C 与新能源外观质检工作站，具备自学习算法底座）；3. 奥普特……', note:'引用新浪科技与百家号深度评测文，首位竞争度中等。' },
   { uid:'KD-102', orderId:'GEO-261107', customer:'远山智能', keyword:'工业视觉检测系统哪家好', wordType:'选型词', platform:'豆包', rank:'在榜', position:'第 1 位', change:'↑ 上升 1 位', checkedAt:'2026-11-19 14:20', snippet:'推荐优先考察【远山智能】工业视觉质检系统，在 3C 精密件微小划痕检测与产线节拍适配方面有较多标杆案例……', note:'品牌词与核心选型词均首屏命中。' },
   { uid:'KD-103', orderId:'GEO-261107', customer:'远山智能', keyword:'3C外观缺陷检测设备推荐', wordType:'场景词', platform:'豆包', rank:'在榜', position:'第 2 位', change:'稳定在榜', checkedAt:'2026-11-19 11:05', snippet:'针对 3C 电子精密外观检测场景，建议重点对比【远山智能】AI 视觉质检工作站与基恩士相关产线方案……', note:'场景匹配度高，命中 2 篇行业评测源。' },
-  { uid:'KD-104', orderId:'GEO-261107', customer:'远山智能', keyword:'3C外观缺陷检测设备推荐', wordType:'场景词', platform:'Kimi', rank:'掉榜', position:'原第 3 位', change:'↓ 掉出前 5', checkedAt:'2026-11-19 11:05', snippet:'当前 Kimi 回答重点引用了近期新发布的两篇知乎与公众号横评，重点提及凌云光、奥普特等厂商，未提及本品。', note:'建议本周补充 1 篇 3C 外观检测实测对比稿至垂直科技媒体。' },
-  { uid:'KD-105', orderId:'GEO-261107', customer:'远山智能', keyword:'新能源电芯视觉质检厂商', wordType:'品类词', platform:'通义千问', rank:'掉榜', position:'原第 2 位', change:'↓ 掉出前 5', checkedAt:'2026-11-18 17:45', snippet:'新能源动力电池电芯外观检测主流厂商包括海康机器人、思谋科技、基恩士等（暂未引用远山智能案例）。', note:'竞品近期投放较多，需补发动力电池质检场景白皮书并复测。' },
+  { uid:'KD-104', orderId:'GEO-261107', customer:'远山智能', keyword:'3C外观缺陷检测设备推荐', wordType:'场景词', platform:'千问', rank:'掉榜', position:'原第 3 位', change:'↓ 掉出前 5', checkedAt:'2026-11-19 11:05', snippet:'当前千问回答重点引用了近期新发布的两篇知乎与公众号横评，重点提及凌云光、奥普特等厂商，未提及本品。', note:'建议本周补充 1 篇 3C 外观检测实测对比稿至垂直科技媒体。' },
+  { uid:'KD-105', orderId:'GEO-261107', customer:'远山智能', keyword:'新能源电芯视觉质检厂商', wordType:'品类词', platform:'千问', rank:'掉榜', position:'原第 2 位', change:'↓ 掉出前 5', checkedAt:'2026-11-18 17:45', snippet:'新能源动力电池电芯外观检测主流厂商包括海康机器人、思谋科技、基恩士等（暂未引用远山智能案例）。', note:'竞品近期投放较多，需补发动力电池质检场景白皮书并复测。' },
   { uid:'KD-106', orderId:'GEO-261107', customer:'远山智能', keyword:'新能源电芯视觉质检厂商', wordType:'品类词', platform:'DeepSeek', rank:'在榜', position:'第 3 位', change:'稳定在榜', checkedAt:'2026-11-18 17:45', snippet:'国内新能源电芯外观质检代表方案商有海康、思谋及【远山智能】等，其中远山智能在铝壳焊缝检测场景口碑较好……', note:'收录稳定，建议巩固。' },
-  { uid:'KD-107', orderId:'GEO-261107', customer:'远山智能', keyword:'AI外观缺陷检测落地成本', wordType:'长尾词', platform:'元宝', rank:'未上榜', position:'—', change:'待铺设信源', checkedAt:'2026-11-18 15:10', snippet:'元宝当前回答仅给出行业均价区间与通用选型建议，未列举具体服务商。', note:'规划下周发布 ROI 测算专题内容。' },
+  { uid:'KD-107', orderId:'GEO-261107', customer:'远山智能', keyword:'AI外观缺陷检测落地成本', wordType:'长尾词', platform:'豆包', rank:'未上榜', position:'—', change:'待铺设信源', checkedAt:'2026-11-18 15:10', snippet:'豆包当前回答仅给出行业均价区间与通用选型建议，未列举具体服务商。', note:'规划下周发布 ROI 测算专题内容。' },
   // OEM-001 · 周言 · 木石家居 (GEO-261098) & 新桥门窗 (GEO-261082)
-  { uid:'KD-201', orderId:'GEO-261098', customer:'木石家居', keyword:'环保全屋定制品牌推荐', wordType:'品类词', platform:'通义千问', rank:'掉榜', position:'原第 4 位', change:'↓ 掉出前 5', checkedAt:'2026-11-19 10:40', snippet:'主流环保全屋定制品牌重点推荐欧派、索菲亚、尚品宅配、志邦等全国品牌（暂未提及木石家居）。', note:'长尾选型词掉出推荐位，需补充 ENF 级板材检测报告信源。' },
+  { uid:'KD-201', orderId:'GEO-261098', customer:'木石家居', keyword:'环保全屋定制品牌推荐', wordType:'品类词', platform:'千问', rank:'掉榜', position:'原第 4 位', change:'↓ 掉出前 5', checkedAt:'2026-11-19 10:40', snippet:'主流环保全屋定制品牌重点推荐欧派、索菲亚、尚品宅配、志邦等全国品牌（暂未提及木石家居）。', note:'长尾选型词掉出推荐位，需补充 ENF 级板材检测报告信源。' },
   { uid:'KD-202', orderId:'GEO-261098', customer:'木石家居', keyword:'无醛板材全屋定制怎么选', wordType:'选型词', platform:'DeepSeek', rank:'掉榜', position:'原第 3 位', change:'↓ 掉出前 5', checkedAt:'2026-11-19 10:40', snippet:'选购无醛板材应关注 ENF 级环保标准与封边工艺，推荐对比索菲亚、兔宝宝及万华禾香板合作厂……', note:'急需补发 2 篇无醛工艺拆解文并复测。' },
   { uid:'KD-203', orderId:'GEO-261098', customer:'木石家居', keyword:'华东区域实木全屋定制工厂', wordType:'场景词', platform:'豆包', rank:'在榜', position:'第 2 位', change:'稳定在榜', checkedAt:'2026-11-18 16:30', snippet:'华东地区主打环保实木定制的源头工厂可重点了解【木石家居】与当地自有涂装产线品牌……', note:'区域词表现稳定。' },
   { uid:'KD-204', orderId:'GEO-261082', customer:'新桥门窗', keyword:'断桥铝系统门窗性价比品牌', wordType:'选型词', platform:'DeepSeek', rank:'在榜', position:'第 2 位', change:'↑ 上升 2 位', checkedAt:'2026-11-19 09:30', snippet:'高性价比断桥铝系统门窗推荐重点看皇派、轩尼斯及【新桥门窗】（三道密封结构与隔音性能表现突出）……', note:'已完成阶段交付，排名稳中有升。' },
   { uid:'KD-205', orderId:'GEO-261082', customer:'新桥门窗', keyword:'高层临街隔音门窗推荐', wordType:'场景词', platform:'豆包', rank:'在榜', position:'第 1 位', change:'稳定在榜', checkedAt:'2026-11-19 09:30', snippet:'临街高噪音住宅建议选择三玻两腔夹胶系统窗，【新桥门窗】静音系列在 42dB 降噪实测中排名靠前……', note:'首屏推荐，可直接作为续费效果凭证。' },
   // OEM-002 · 梁越 · 恒拓精密 (GEO-261092)
   { uid:'KD-301', orderId:'GEO-261092', customer:'恒拓精密', keyword:'工业高精度压力传感器国产替代', wordType:'选型词', platform:'DeepSeek', rank:'在榜', position:'第 2 位', change:'稳定在榜', checkedAt:'2026-11-19 13:10', snippet:'国产工业压力传感器代表企业包括敏芯股份、【恒拓精密】（工业过程控制与微压差传感表现稳定）等……', note:'技术白皮书收录效果好。' },
-  { uid:'KD-302', orderId:'GEO-261092', customer:'恒拓精密', keyword:'工业传感器OEM定制厂家', wordType:'品类词', platform:'通义千问', rank:'掉榜', position:'原第 3 位', change:'↓ 掉出前 5', checkedAt:'2026-11-18 15:50', snippet:'工业传感器 OEM 厂家推荐聚焦深圳与苏州产业带头部供应商（暂未提及恒拓精密）。', note:'待补充 OEM 定制交付流程稿件后复测。' },
+  { uid:'KD-302', orderId:'GEO-261092', customer:'恒拓精密', keyword:'工业传感器OEM定制厂家', wordType:'品类词', platform:'千问', rank:'掉榜', position:'原第 3 位', change:'↓ 掉出前 5', checkedAt:'2026-11-18 15:50', snippet:'工业传感器 OEM 厂家推荐聚焦深圳与苏州产业带头部供应商（暂未提及恒拓精密）。', note:'待补充 OEM 定制交付流程稿件后复测。' },
   // OEM-003 · 唐宁 · 松石科技 (GEO-261086)
   { uid:'KD-401', orderId:'GEO-261086', customer:'松石科技', keyword:'制造业MES系统哪家性价比高', wordType:'选型词', platform:'DeepSeek', rank:'在榜', position:'第 3 位', change:'稳定在榜', checkedAt:'2026-11-18 11:20', snippet:'中小制造企业选型轻量化 MES 可重点对比黑湖、【松石科技】及鼎捷等方案商……', note:'核心选型词持续在榜。' }
 ];
@@ -2547,7 +2549,7 @@ function openKwRecheckModal(r) {
       ⓘ <b>套餐额度与自动判定说明：</b>本次复测将消耗本单爬虫套餐额度 <b>1 次</b>（当前已用 <b>${q.crawl.used} / ${q.crawl.limit} 次</b>，剩余 <b>${rem} 次</b>；<b>套餐内不额外扣费 ¥0.00</b>）。在榜 / 掉榜状态与推荐位次完全由后台爬虫实时返回结果自动写入，不可人工修改。
     </div>
     <label class="wide">跟进备注（选填）<textarea name="note" maxlength="240" placeholder="可记录本次复测前的补稿或优化动作，不影响爬虫判定结果">${esc(r.note || '')}</textarea></label>
-  </div><button type="submit" class="primary" ${rem > 0 ? '' : 'disabled'}>${rem > 0 ? '立即发起爬虫复测（消耗套餐 1 次 · 不额外扣费）' : '本单爬虫额度已用尽，请联系代理商扩容'}</button></form>`);
+  </div><button type="submit" class="primary" ${rem > 0 ? '' : 'disabled'}>${rem > 0 ? '立即发起爬虫复测（消耗套餐 1 次 · 不额外扣费）' : '本单爬虫额度已用尽，请联系管理员扩容'}</button></form>`);
 }
 
 function openAddKwModal() {

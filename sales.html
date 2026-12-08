@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信");};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/溯源可[行信]/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/溯源可[行信]/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
+<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信").replace(/代理商划拨/g,"平台划拨").replace(/代理商自有/g,"自有域名").replace(/代理商调额/g,"管理员调额").replace(/代理商后台/g,"管理后台").replace(/代理商管理员/g,"平台管理员").replace(/代理商工作台/g,"运营工作台").replace(/"元宝"/g,'"千问"');};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/(溯源可[行信]|代理商(划拨|自有|调额|后台|管理员|工作台)|"元宝")/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/(溯源可[行信]|代理商(划拨|自有|调额|后台|管理员|工作台))/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="./assets-brand/logo-gansu.png">
 <title>甘溯可信GEO · 甘肃日报×360 · 销售系统</title>
@@ -2022,7 +2022,9 @@ body[data-role="销售"] {
   <aside class="sidebar">
     <a class="brand co-brand-stack" href="#overview">
       <span class="mark" id="brandMark" aria-hidden="true">青</span>
-      <div class="co-brand-logos" aria-label="甘溯可信GEO × 360">
+      <div class="co-brand-logos" aria-label="甘肃日报 × 甘溯可信GEO × 360">
+        <img class="co-logo-gsdaily" src="./assets-brand/logo-gansu-daily.svg" alt="甘肃日报">
+        <span class="co-brand-sep" aria-hidden="true"></span>
         <img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO">
         <span class="co-brand-sep" aria-hidden="true"></span>
         <img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360">
@@ -2035,7 +2037,7 @@ body[data-role="销售"] {
     <div class="side-foot"><div><span class="side-avatar" id="accountMark" aria-hidden="true">管</span><span><b id="account"></b><small>已登录</small></span></div></div>
   </aside>
   <div>
-    <header class="topbar"><span class="path"><span class="co-brand-topbar-badge" aria-label="甘溯可信GEO × 360"><img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360"></span><span class="path-label">销售系统</span><span class="path-sep" aria-hidden="true">›</span><b id="crumb"></b></span><div id="toolbar" class="actions"></div></header>
+    <header class="topbar"><span class="path"><span class="co-brand-topbar-badge" aria-label="甘肃日报 × 甘溯可信GEO × 360"><img class="co-logo-gsdaily" src="./assets-brand/logo-gansu-daily.svg" alt="甘肃日报"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO"><span class="co-brand-sep" aria-hidden="true"></span><img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360"></span><span class="path-label">销售系统</span><span class="path-sep" aria-hidden="true">›</span><b id="crumb"></b></span><div id="toolbar" class="actions"></div></header>
     <main id="main"></main>
   </div>
 </div>
@@ -2163,7 +2165,7 @@ const tenantName = !portalRole ? portalParams.get('agency') : '';
 const tenantStatus = !portalRole ? portalParams.get('state') : '';
 const hqPreview = !portalRole && Boolean(tenantName) && portalParams.get('entry')==='hq';
 const storageKey = tenantId==='OEM-001' ? 'gsrb2-geo-oem-partner-v9' : 'gsrb2-geo-oem-partner-v9-'+tenantId;
-const initial = tenantFixtures[tenantId] || {brand:tenantName||'代理商',color:'#1664ff',people:[],orders:[]};
+const initial = tenantFixtures[tenantId] || {brand:tenantName||'平台',color:'#1664ff',people:[],orders:[]};
 function portalSnapshot() {
   try {
     const snapshot = JSON.parse(decodeURIComponent(location.hash.slice(1)));
@@ -2249,7 +2251,7 @@ function overview() {
     return `<div class="list-row"><div style="flex:1"><div class="section-head" style="margin-bottom:5px"><span>${s}</span><b>${count}</b></div>
       <div class="bar"><i style="width:${count/(data.orders.length||1)*100}%"></i></div></div></div>`;
   }).join('');
-  const context = tenantName ? tenantName+' · '+tenantId+(tenantStatus?' · '+tenantStatus:'') : 'GEO · 代理商工作台';
+  const context = tenantName ? tenantName+' · '+tenantId+(tenantStatus?' · '+tenantStatus:'') : 'GEO · 运营工作台';
   return cover('经营看板',context,'查看订单、交付进度和待办事项。',btn('add-order','＋ 新建订单','',true))+
     `<div class="metrics">${stats.join('')}</div><div class="split">
     <section class="panel pad">${section('服务状态分布',link('customers','客户管理'))}${progress}</section>
@@ -2436,13 +2438,13 @@ function render() {
     ({detection:'在榜/掉榜检测',projects:'我的优化项目'})[portalView];
   $('#crumb').textContent = portalRole ? (portalTitle || '选词工具') : groups.flatMap(g=>g[1]).find(item=>item[0]===page)[2];
   $('#brand').textContent = data.brand;
-  document.title = data.brand+(portalRole?' · '+portalRole+'系统':' · 代理商后台');
+  document.title = data.brand+(portalRole?' · '+portalRole+'系统':' · 管理后台');
   if (data.color) {
     document.documentElement.style.setProperty('--tenant-color', data.color);
     document.documentElement.style.setProperty('--blue', data.color);
   }
   $('#brandMark').textContent = Array.from(data.brand)[0];
-  $('#account').textContent = account || '代理商管理员';
+  $('#account').textContent = account || '平台管理员';
   $('#accountMark').textContent = account ? Array.from(account)[0] : '管';
   const switcher = portalRole==='销售' && data.allSellers.length > 1
     ? `<label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)">当前销售：<select id="switchSalesAccount" style="min-height:32px;padding:3px 26px 3px 9px;font-size:12.5px">${options(data.allSellers.map(p=>p.name), portalAccount)}</select></label>`
@@ -2468,7 +2470,7 @@ function orderDetails(o) {
     ...geoIndustryRows(o.industry),
     ['订单版本', orderVersion(o.package)],
     ['套餐档位', ({1:'基础版',3:'进阶版',5:'顶配版'})[o.wordTier] || '进阶版'],
-    ['生效平台', (Array.isArray(o.platforms) && o.platforms.length ? o.platforms : ['Deepseek','豆包','元宝']).join('、')],
+    ['生效平台', (Array.isArray(o.platforms) && o.platforms.length ? o.platforms : ['千问','豆包','DeepSeek']).join('、')],
     ['服务周期', o.start+' 至 '+o.end],
     ['跟单销售', o.sales],
     ['优化师', svc ? (o.owner || '待分配') : '无需分配优化师'],
@@ -2589,9 +2591,9 @@ document.addEventListener('click',event=>{
 });
 
 // ============================================================================
-// 代理商预存余额与两段式扣费逻辑（CRM 统一充值入账 + 建单基础费 + 额外服务实扣）
-//   - 代理商预存资金由商务通过 CRM 下单充值入账（不支持扫码充值）
-//   - 销售侧售前工具按实际调用直接扣代理商余额
+// 平台预存余额与两段式扣费逻辑（CRM 统一充值入账 + 建单基础费 + 额外服务实扣）
+//   - 平台预存资金由商务通过 CRM 下单充值入账（不支持扫码充值）
+//   - 销售侧售前工具按实际调用直接扣账户余额
 //   - 余额不足直接提示「余额不足，请联系商务通过 CRM 充值入账」
 // ============================================================================
 const ACC_KEYS = {
@@ -2961,18 +2963,18 @@ function createEstimate(form) {
   $('#keyword-result')?.scrollIntoView({block:'nearest'});
   toast(`推荐词与报价已生成，从余额扣除 ¥${price.toFixed(2)}（剩余余额 ¥${res.balance.toFixed(2)}）`);
 }
-const aiPlatforms = ['豆包','DeepSeek','通义千问','Kimi','元宝','文心一言','智谱'];
+const aiPlatforms = ['千问','豆包','DeepSeek'];
 const metricNames = ['品牌提及率','平均提及位置','竞品提及率','信源分布'];
 const reportSections = ['整体表现','场景分析','竞品对比','品牌舆情','信源诊断','优化机会','案例参考'];
 const baselineKey = 'gsrb2-geo-oem-baselines-'+portalAccount+tenantSuffix;
 const reportKey = 'gsrb2-geo-oem-presales-reports-'+portalAccount+tenantSuffix;
 const defaultBaselines = [
-  {name:'远山智能',aliases:'远山智能，远山视觉，YS-Vision',competitors:['基恩士','康耐视','海康机器人'],words:[{type:'品类词',text:'工业视觉检测系统哪家好'},{type:'选型词',text:'3C外观缺陷检测设备推荐'},{type:'品牌词',text:'远山智能视觉检测怎么样'},{type:'比较词',text:'国产机器视觉品牌对比'}],platforms:['豆包','DeepSeek','通义千问','Kimi'],scope:'国内',samples:'3',metrics:['品牌提及率','平均提及位置','竞品提及率','信源分布']},
-  {name:'木石家居',aliases:'木石家居，木石全屋定制',competitors:['欧派','索菲亚','尚品宅配'],words:[{type:'品类词',text:'环保全屋定制品牌推荐'},{type:'购买词',text:'佛山全屋定制哪家性价比高'},{type:'场景词',text:'小户型极简衣柜定制方案'}],platforms:['豆包','DeepSeek','元宝'],scope:'国内',samples:'3',metrics:['品牌提及率','平均提及位置']}
+  {name:'远山智能',aliases:'远山智能，远山视觉，YS-Vision',competitors:['基恩士','康耐视','海康机器人'],words:[{type:'品类词',text:'工业视觉检测系统哪家好'},{type:'选型词',text:'3C外观缺陷检测设备推荐'},{type:'品牌词',text:'远山智能视觉检测怎么样'},{type:'比较词',text:'国产机器视觉品牌对比'}],platforms:['千问','豆包','DeepSeek'],scope:'国内',samples:'3',metrics:['品牌提及率','平均提及位置','竞品提及率','信源分布']},
+  {name:'木石家居',aliases:'木石家居，木石全屋定制',competitors:['欧派','索菲亚','尚品宅配'],words:[{type:'品类词',text:'环保全屋定制品牌推荐'},{type:'购买词',text:'佛山全屋定制哪家性价比高'},{type:'场景词',text:'小户型极简衣柜定制方案'}],platforms:['千问','豆包','DeepSeek'],scope:'国内',samples:'3',metrics:['品牌提及率','平均提及位置']}
 ];
 const defaultReports = [
-  {name:'远山智能科技有限公司',brand:'远山智能',products:['工业视觉检测系统','AI 外观质检工作站'],competitors:['基恩士','康耐视','海康机器人'],platforms:['豆包','DeepSeek','通义千问','Kimi'],mode:'深度分析',industry:'工业制造 / 仪器仪表',modules:['整体表现','场景分析','竞品对比','品牌舆情','信源诊断','优化机会','诊断证据']},
-  {name:'知禾软件技术有限公司',brand:'知禾协同',products:['研发项目管理云','敏捷需求看板'],competitors:['PingCode','ONES','飞书项目'],platforms:['DeepSeek','豆包','Kimi'],mode:'快速分析',industry:'企业服务 / 企业软件',modules:['整体表现','竞品对比','信源诊断','优化机会','诊断证据']}
+  {name:'远山智能科技有限公司',brand:'远山智能',products:['工业视觉检测系统','AI 外观质检工作站'],competitors:['基恩士','康耐视','海康机器人'],platforms:['千问','豆包','DeepSeek'],mode:'深度分析',industry:'工业制造 / 仪器仪表',modules:['整体表现','场景分析','竞品对比','品牌舆情','信源诊断','优化机会','诊断证据']},
+  {name:'知禾软件技术有限公司',brand:'知禾协同',products:['研发项目管理云','敏捷需求看板'],competitors:['PingCode','ONES','飞书项目'],platforms:['千问','豆包','DeepSeek'],mode:'快速分析',industry:'企业服务 / 企业软件',modules:['整体表现','竞品对比','信源诊断','优化机会','诊断证据']}
 ];
 const baselineTasks = load(baselineKey, null) ?? defaultBaselines;
 const reportTasks = load(reportKey, null) ?? defaultReports;

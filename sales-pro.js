@@ -1048,7 +1048,7 @@
       stepBody = `
         <div style="margin-bottom:14px">
           <h3 style="margin:0 0 3px;font-size:15.5px;font-weight:750">选择指标并确认发起测算</h3>
-          <small style="color:var(--muted)">确认后将自动从代理商账户余额扣除单次基线测算费</small>
+          <small style="color:var(--muted)">确认后将自动从账户余额扣除单次基线测算费</small>
         </div>
         <div class="spro-form-group">
           <div class="spro-form-label">输出测算指标 <span class="req">*</span></div>
@@ -1440,7 +1440,9 @@
       <section class="spro-diag-shell">
         <header class="spro-diag-hero">
           <div class="spro-diag-cobrand">
-            <span class="co-brand-pill" aria-label="甘溯可信GEO × 360">
+            <span class="co-brand-pill" aria-label="甘肃日报 × 甘溯可信GEO × 360">
+              <img class="co-logo-gsdaily" src="./assets-brand/logo-gansu-daily.svg" alt="甘肃日报">
+              <span class="co-brand-sep" aria-hidden="true"></span>
               <img class="co-logo-gansu" src="./assets-brand/logo-gansu.png" alt="甘溯可信GEO">
               <span class="co-brand-sep" aria-hidden="true"></span>
               <img class="co-logo-360" src="./assets-brand/logo-360.png" alt="360">
@@ -1614,7 +1616,7 @@
       modal('选词工具权益说明', details([
         ['适用模式', '品牌曝光（支持 AI 语义拓展、语义后缀组合与客户自主指定词）'],
         ['本月个人额度', `已使用 ${q.keywords.used} / ${q.keywords.limit} 次`],
-        ['单次计费标准', `¥${rate.toFixed(2)} / 次（从代理商余额实时扣减）`],
+        ['单次计费标准', `¥${rate.toFixed(2)} / 次（从账户余额实时扣减）`],
         ['报价包含维度', 'PC/移动搜索量、4 大 AI 平台月提问量、7 大平台排名/收录预估报价']
       ]));
       return;
