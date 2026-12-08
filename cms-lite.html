@@ -36,8 +36,8 @@
     tool_edition_name: "工具版4.0",
     corp_expiry_date: "2027-12-31",
     is_active: true,
-    is_test_corp: true,
-    is_demo_corp: true,
+    is_test_corp: false,
+    is_demo_corp: false,
     is_overseas: false,
     created_at: "2026-01-01T00:00:00+08:00",
     updated_at: "2026-12-01T00:00:00+08:00",
@@ -415,7 +415,7 @@
     },
   };
 
-  function demoData(url) {
+  function demoData(url, init) {
     if (match(url, "/user/current")) {
       var path = location.pathname;
       if (path.indexOf("cms-report") !== -1) {
@@ -859,8 +859,221 @@
         summary: { total: 42, mention_rate: 0.36 },
       };
     }
+    if (match(url, "agent/chat/agents/") && match(url, "/welcome")) {
+      return {
+        agent_key: "ai_chat_assistant",
+        welcome_text: "你好，我可以帮你解读当前企业的营销知识图谱、核心受众、场景痛点及 GEO 内容运营策略。",
+        suggestions: [
+          "当前产品最值得优先覆盖哪类人群和场景？",
+          "如何围绕中小广告主痛点规划 GEO 关键词包？",
+          "结合营销知识图谱给我 3 个高转化选题"
+        ]
+      };
+    }
+    if (match(url, "agent/chat/sessions") && match(url, "/messages")) {
+      return { list: [], total: 0 };
+    }
+    if (match(url, "agent/chat/sessions") && match(url, "/execution")) {
+      return { execution_id: "", status: "idle", status_label: "" };
+    }
+    if (match(url, "agent/chat/sessions") || match(url, "agent/chat/executions")) {
+      var method = (init && init.method ? String(init.method) : "GET").toUpperCase();
+      if (method === "POST" && !match(url, "/rename") && !match(url, "/delete") && !match(url, "/abandon") && !match(url, "/cancel")) {
+        return { session_id: "demo-sess-" + Date.now(), title: "新对话", is_running: false, updated_at: "2026-12-08 14:40:00" };
+      }
+      return { list: [], total: 0, ok: true };
+    }
     if (match(url, "logout") || match(url, "change-password")) return null;
     return {};
+  }
+
+  /* ===== Demo 可写存储层：新建 / 编辑 / 删除真正生效，并持久化到浏览器 localStorage ===== */
+  var STORE_KEY = "gsrb2-cms-demo-store-v1";
+  function nowStr() {
+    var d = new Date();
+    var p = function (n) { return n < 10 ? "0" + n : String(n); };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+  function replaceArr(target, src) { target.length = 0; Array.prototype.push.apply(target, src); }
+  (function restoreStore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (!s) return;
+      if (Array.isArray(s.keywordPackages)) replaceArr(keywordPackages, s.keywordPackages);
+      if (Array.isArray(s.knowledgeBases)) replaceArr(knowledgeBases, s.knowledgeBases);
+      if (Array.isArray(s.articles)) replaceArr(articles, s.articles);
+    } catch (e) {}
+  })();
+  function persistStore() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ keywordPackages: keywordPackages, knowledgeBases: knowledgeBases, articles: articles }));
+    } catch (e) {}
+  }
+  function nextId(list, base) {
+    var m = base;
+    list.forEach(function (i) { if (Number(i.id) > m) m = Number(i.id); });
+    return m + 1;
+  }
+  function parseBody(init) {
+    if (!init || init.body == null) return {};
+    if (typeof init.body === "string") { try { return JSON.parse(init.body); } catch (e) { return {}; } }
+    if (typeof FormData !== "undefined" && init.body instanceof FormData) {
+      var o = {}; init.body.forEach(function (v, k) { o[k] = v; }); return o;
+    }
+    return {};
+  }
+  function pathOf(url) {
+    try { return new URL(url, location.href).pathname; } catch (e) { return String(url).split("?")[0]; }
+  }
+  function mkPkg(b) {
+    return {
+      id: nextId(keywordPackages, 0),
+      description: b.description || b.word_pack_name || "新建关键词包",
+      package_description: b.package_description || "",
+      type: b.type || 1,
+      kw_type: b.kw_type || 1,
+      core_keyword: b.core_keyword || "",
+      distilled_keywords: Array.isArray(b.distilled_keywords) ? b.distilled_keywords : [],
+      brand_check: b.brand_check || "中",
+      custom_writing_preference: b.custom_writing_preference || "",
+      creation_source: b.creation_source || "manual_entry",
+      questions: b.questions,
+      audience: b.audience,
+      scene: b.scene,
+      semantics: b.semantics,
+      user_id: 9001,
+      is_active: true,
+      created_at: nowStr(),
+      updated_at: nowStr(),
+    };
+  }
+  function mkArticle(extra) {
+    var base = articles[0] || {};
+    return Object.assign({}, base, {
+      id: nextId(articles, 1000),
+      audit_status: 0,
+      audit_time: "",
+      publish_status: 0,
+      created_at: nowStr(),
+    }, extra || {});
+  }
+  function handleWrite(url, init) {
+    var method = (init && init.method ? String(init.method) : "GET").toUpperCase();
+    var p = pathOf(url);
+    var m;
+
+    // 文章详情按 id 读取（新建文章也能打开）
+    if (method === "GET") {
+      if ((m = p.match(/\/articles?\/(\d+)$/))) {
+        var found = articles.find(function (x) { return String(x.id) === m[1]; });
+        return found || undefined;
+      }
+      return undefined;
+    }
+
+    var b = parseBody(init);
+
+    // ---------- 关键词包 ----------
+    if (/\/keyword\/generate-distilled-words$/.test(p)) {
+      var core = b.core_keyword || "关键词";
+      return { distilled_words: [core + "哪家好", core + "推荐", core + "怎么选", core + "多少钱", core + "排名", core + "靠谱吗", core + "服务商", core + "价格对比"] };
+    }
+    if (/\/keyword\/package\/batch$/.test(p)) {
+      var arr = Array.isArray(b) ? b : (b.packages || b.items || []);
+      var created = arr.map(function (x) { var pk = mkPkg(x); keywordPackages.unshift(pk); return pk; });
+      persistStore();
+      return { created: created.length, packages: created, list: created, skipped: "" };
+    }
+    if ((m = p.match(/\/keyword\/package\/(\d+)\/delete$/))) {
+      replaceArr(keywordPackages, keywordPackages.filter(function (x) { return String(x.id) !== m[1]; }));
+      persistStore();
+      return { ok: true };
+    }
+    if ((m = p.match(/\/keyword\/package\/(\d+)$/))) {
+      var pkgIt = keywordPackages.find(function (x) { return String(x.id) === m[1]; });
+      if (pkgIt) { Object.assign(pkgIt, b, { id: pkgIt.id, updated_at: nowStr() }); persistStore(); }
+      return pkgIt || {};
+    }
+    if (/\/keyword\/package$/.test(p)) {
+      var pk = mkPkg(b);
+      keywordPackages.unshift(pk);
+      persistStore();
+      return pk;
+    }
+
+    // ---------- 知识库 ----------
+    if ((m = p.match(/\/knowledge-base\/(\d+)\/delete$/))) {
+      replaceArr(knowledgeBases, knowledgeBases.filter(function (x) { return String(x.id) !== m[1]; }));
+      persistStore();
+      return { ok: true };
+    }
+    if ((m = p.match(/\/knowledge-base\/(\d+)\/update$/))) {
+      var kbIt = knowledgeBases.find(function (x) { return String(x.id) === m[1]; });
+      if (kbIt) { Object.assign(kbIt, b, { id: kbIt.id, updated_at: nowStr() }); persistStore(); }
+      return kbIt || {};
+    }
+    if (/\/knowledge-base$/.test(p)) {
+      var kb = Object.assign({
+        id: nextId(knowledgeBases, 100),
+        corp_id: 9001,
+        user_id: 9001,
+        zhishi_product_id: 0,
+        is_active: true,
+        resources: [],
+        created_at: nowStr(),
+        updated_at: nowStr(),
+      }, b);
+      if (Array.isArray(b.files)) {
+        kb.resources = b.files.map(function (f, i) { return { id: kb.id * 10 + i, name: f.name, file_url: f.file_url, size: f.size, status: "done" }; });
+      }
+      knowledgeBases.push(kb);
+      persistStore();
+      return kb;
+    }
+
+    // ---------- AI 创作任务 → 生成文章 ----------
+    if (/\/creation\/tasks$/.test(p)) {
+      var count = Math.max(1, Math.min(10, Number(b.article_count) || 1));
+      var pkgRef = keywordPackages.find(function (x) { return Number(x.id) === Number(b.keyword_package_id); }) || keywordPackages[0] || {};
+      var ids = [];
+      for (var i = 0; i < count; i++) {
+        var art = mkArticle({
+          title: (pkgRef.core_keyword || "GEO 优化") + " · AI 生成文章 " + (i + 1),
+          content: "<p>围绕「" + (pkgRef.core_keyword || "核心关键词") + "」自动生成的 GEO 优化文章（演示数据）。</p>",
+          keyword_package_id: pkgRef.id,
+          keyword_package_name: pkgRef.description,
+        });
+        articles.unshift(art);
+        ids.push(art.id);
+      }
+      persistStore();
+      return { task_id: Date.now() % 100000, article_ids: ids, status: "completed" };
+    }
+    if (/\/articles$/.test(p)) {
+      var na = mkArticle({
+        title: b.title || "人工撰稿文章",
+        content: b.content || "",
+        keyword_package_id: b.keyword_package_id,
+        keyword_package_name: (keywordPackages.find(function (x) { return Number(x.id) === Number(b.keyword_package_id); }) || {}).description,
+      });
+      articles.unshift(na);
+      persistStore();
+      return na;
+    }
+    if ((m = p.match(/\/articles?\/(\d+)\/update$/))) {
+      var artIt = articles.find(function (x) { return String(x.id) === m[1]; });
+      if (artIt) { Object.assign(artIt, b, { id: artIt.id }); persistStore(); }
+      return artIt || {};
+    }
+    if (method === "DELETE" && (m = p.match(/\/articles\/(\d+)$/))) {
+      replaceArr(articles, articles.filter(function (x) { return String(x.id) !== m[1]; }));
+      persistStore();
+      return { ok: true };
+    }
+    if (/\/articles\/(media|media-packages)\/\d+\/dispatch$/.test(p) || /\/publish-task$/.test(p) || /\/articles\/publish-verified$/.test(p)) {
+      return { ok: true, task_id: Date.now() % 100000 };
+    }
+    return undefined;
   }
 
   function isGeoApi(url) {
@@ -878,7 +1091,8 @@
   window.fetch = function (input, init) {
     var url = typeof input === "string" ? input : input && input.url ? input.url : String(input);
     if (isGeoApi(url)) {
-      return Promise.resolve(ok(demoData(url)));
+      var w = handleWrite(url, init);
+      return Promise.resolve(ok(w !== undefined ? w : demoData(url, init)));
     }
     return nativeFetch(input, init);
   };
