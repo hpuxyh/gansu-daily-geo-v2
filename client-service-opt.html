@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>GEO OEM · 服务版优化师端</title>
+<script>
+const p = new URLSearchParams(location.search);
+p.delete('svcRole');
+location.replace('./oem-svc-opt.html' + (p.toString() ? '?' + p.toString() : ''));
+</script>
+</head>
+<body></body>
+</html>

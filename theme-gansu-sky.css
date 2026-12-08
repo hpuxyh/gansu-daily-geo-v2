@@ -1,0 +1,677 @@
+/* ==========================================================================
+   甘肃日报 × 360 · 溯源可行GEO · 极简澄澈天青设计系统（Pure Sky Minimal）
+   设计原则：
+   1. 色彩极简：全站仅 1 个澄澈天青主色 (#2B90C4) + 参考图浅天青晕染 (#8CCBE7 -> #F4F4F4)
+   2. 字体纯净：全站 95% 文字与核心数字严格收敛为 3 级中性黑灰 (#111827 / #475569 / #8C96A5)
+   3. 空间透气：浅雾白画布 (#F7F9FB) + 顶部轻盈天青晨雾渐变 + 净白卡片 + 浅清透 Hero
+   ========================================================================== */
+
+:root {
+  /* 参考图原色阶 */
+  --gs-sky-0: #8CCBE7;
+  --gs-sky-1: #B4E0F3;
+  --gs-sky-2: #D9EFF9;
+  --gs-sky-3: #EFF8FC;
+  --gs-canvas: #F7F9FB;
+
+  /* 唯一澄澈天青主色（干净通透，不发灰不发艳） */
+  --gs-accent: #2B90C4;
+  --gs-accent-light: #43A4D4;
+  --gs-accent-deep: #1E79A8;
+  --gs-accent-tint: #EEF7FC;
+
+  /* 3 级纯净中性文字体系（零彩色花哨字体） */
+  --ink: #111827 !important;
+  --ink-soft: #334155 !important;
+  --muted: #64748B !important;
+  --subtle: #94A3B8 !important;
+
+  /* 统一覆盖全站旧变量 */
+  --tenant-color: #2B90C4 !important;
+  --blue: #2B90C4 !important;
+  --oem-color: #2B90C4 !important;
+  --brand-hover: #1E79A8 !important;
+  --tint: #EEF7FC !important;
+  --tint-strong: #DFF1FA !important;
+  --brand-tint: #EEF7FC !important;
+  --brand-tint-strong: #DFF1FA !important;
+  --brand-border: #C3E3F2 !important;
+  --brand-ring: rgba(140, 203, 231, 0.36) !important;
+  --line: #E6EDF3 !important;
+  --line-strong: #D5E2EC !important;
+
+  /* 极克制语义色（低存在感，不抢主视觉） */
+  --green: #1F7A68 !important;
+  --green-bg: #EEF7F5 !important;
+  --green-bd: #CBE7E0 !important;
+  --amber: #8C6429 !important;
+  --amber-bg: #FBF6ED !important;
+  --amber-bd: #ECE0C9 !important;
+  --red: #B44B52 !important;
+  --red-bg: #FCF2F2 !important;
+  --red-bd: #F0D5D7 !important;
+}
+
+/* 1. 顶壳总导航（index.html）—— 极致干净的透白微雾玻璃条 */
+.suite-shell {
+  background: #F7F9FB !important;
+}
+.suite-dock {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-bottom: 1px solid #E5EEF4 !important;
+  box-shadow: none !important;
+  color: #111827 !important;
+}
+.suite-brand b {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+.suite-tabs {
+  background: #F1F6F9 !important;
+  border: 1px solid #E2ECF2 !important;
+}
+.suite-tab {
+  color: #475569 !important;
+  font-weight: 550 !important;
+}
+.suite-tab i {
+  background: rgba(15, 23, 42, 0.06) !important;
+  color: #64748B !important;
+}
+.suite-tab:hover {
+  color: #111827 !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+}
+.suite-tab[aria-selected="true"],
+.suite-tab[data-key="client-tool"][aria-selected="true"] {
+  background: #FFFFFF !important;
+  color: #1E79A8 !important;
+  font-weight: 660 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 0 0 1px #CFE8F5 !important;
+}
+.suite-tab[aria-selected="true"] i,
+.suite-tab[data-key="client-tool"][aria-selected="true"] i {
+  background: #EAF6FC !important;
+  color: #1E79A8 !important;
+}
+.suite-tenant,
+.suite-open {
+  background: #FFFFFF !important;
+  border: 1px solid #DCE7EF !important;
+  color: #334155 !important;
+  font-weight: 560 !important;
+}
+.suite-tenant:hover,
+.suite-open:hover {
+  background: #F4FAFD !important;
+  border-color: #9BD4EC !important;
+  color: #111827 !important;
+}
+.suite-tenant option {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+}
+.suite-stage,
+.suite-frame {
+  background: #F7F9FB !important;
+}
+
+/* 2. 全站页面画布 —— 顶部轻盈天青晨雾晕染 + 净朗浅雾白（绝不发闷发暗） */
+html:not(.suite-root) body {
+  background-color: #F7F9FB !important;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(140, 203, 231, 0.34) 0%,
+      rgba(184, 222, 240, 0.16) 150px,
+      rgba(221, 235, 241, 0.06) 300px,
+      rgba(247, 249, 251, 0) 440px
+    ) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: #111827 !important;
+}
+
+/* 3. 侧栏与顶栏 —— 纯净透白，极轻天青呼吸感 */
+.sidebar,
+#sidebar {
+  background: linear-gradient(180deg, #F5FBFE 0%, #FFFFFF 22%, #FFFFFF 100%) !important;
+  border-right: 1px solid #E5EEF4 !important;
+  box-shadow: none !important;
+}
+.nav-label,
+#nav .nav-sec-title {
+  color: #94A3B8 !important;
+}
+.nav a,
+.nav button,
+#nav a {
+  color: #475569 !important;
+}
+.nav a:hover,
+.nav button:hover,
+#nav a:hover {
+  background: #F2F8FC !important;
+  color: #111827 !important;
+}
+.nav a[aria-current="page"],
+.nav button[aria-current="page"],
+#nav a.active,
+#nav a[aria-current="page"] {
+  background: #EAF6FC !important;
+  color: #1E79A8 !important;
+  border-color: #CBE7F5 !important;
+  box-shadow: none !important;
+}
+#nav a.active svg,
+#nav a[aria-current="page"] svg {
+  color: #1E79A8 !important;
+}
+.side-foot > div,
+#sidebar .account,
+#sidebar .oem-advisor-box {
+  background: #FAFBFD !important;
+  border-color: #E6EEF4 !important;
+}
+.side-avatar {
+  background: #EAF6FC !important;
+  color: #1E79A8 !important;
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-bottom: 1px solid rgba(226, 236, 243, 0.85) !important;
+}
+.topbar .path,
+#breadcrumb {
+  color: #64748B !important;
+}
+.topbar .path b,
+#breadcrumb strong {
+  color: #111827 !important;
+}
+
+/* 4. 净白极简卡片、表格与纯净深炭黑数据数字 */
+.card,
+.metric,
+.panel,
+.spro-card,
+.spro-table-card,
+.spro-quotabar,
+.balance-bar,
+.simple-wallet-bar,
+.filter-bar {
+  background: #FFFFFF !important;
+  border-color: #E5EEF4 !important;
+  box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+/* 收敛所有页面大标题与核心数字为纯净深炭黑（告别彩色花哨数字！） */
+h1, h2, h3,
+.metric strong,
+.bal-num,
+.wallet-bal-amount,
+.balance-val,
+.wallet-val,
+.simple-wallet-bar strong,
+.simple-wallet-bar b,
+.spro-quotabar b,
+.spro-quotabar strong,
+.balance-amount,
+.price-col {
+  color: #111827 !important;
+}
+.metric span {
+  color: #64748B !important;
+}
+.metric span::before { background: #8CCBE7 !important; }
+.metric:nth-child(2) span::before { background: #64B8DF !important; }
+.metric:nth-child(3) span::before { background: #9BD4EC !important; }
+.metric:nth-child(4) span::before { background: #B8DEF0 !important; }
+table td, table th {
+  color: #334155;
+}
+table th {
+  color: #64748B !important;
+}
+/* 表格中原本染成高饱和蓝色的金额数字统一回归沉稳炭黑 */
+table td b[style*="color:var(--blue)"],
+table td b[style*="color: var(--blue)"],
+.money-blue,
+.price-strong {
+  color: #111827 !important;
+}
+
+/* 5. 超管 Hero 横幅 —— 参考图同款清透浅天青渐白卡片 */
+.workspace-cover {
+  background:
+    radial-gradient(460px 200px at 94% 12%, rgba(140, 203, 231, 0.32), transparent 64%),
+    linear-gradient(122deg, #FFFFFF 0%, #F2FAFD 52%, #DCF0FA 100%) !important;
+  border: 1px solid #D5EAF5 !important;
+  box-shadow: 0 6px 20px -10px rgba(43, 144, 196, 0.14) !important;
+}
+.workspace-cover h1 { color: #111827 !important; }
+.workspace-cover p { color: #475569 !important; }
+.cover-label {
+  background: #FFFFFF !important;
+  border-color: #CCE6F4 !important;
+  color: #1E79A8 !important;
+}
+.cover-label::before { background: #2B90C4 !important; }
+
+/* 6. 全站唯一主按钮样式 —— 澄澈晴空天青（干净清爽、绝不发灰也不刺眼） */
+.button.primary,
+button.primary,
+a.button.primary,
+.spro-btn-blue,
+.spro-btn-violet,
+.spro-btn-purple,
+.pro-btn-cyan,
+.det-pill.active,
+.quick-chip.active,
+.cust-quick-pill.active,
+.cust-quick-btn.active,
+.wallet-tab[aria-selected="true"],
+.ver-tab.active,
+.spro-pill.active,
+.spro-tag-chip.active {
+  background: linear-gradient(180deg, #3DA3D6 0%, #2686B8 100%) !important;
+  border: 1px solid #247FAD !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px -3px rgba(38, 134, 184, 0.35) !important;
+}
+.button.primary:hover,
+button.primary:hover,
+a.button.primary:hover,
+.spro-btn-blue:hover,
+.spro-btn-violet:hover,
+.spro-btn-purple:hover,
+.cust-quick-pill.active:hover {
+  background: linear-gradient(180deg, #3096CA 0%, #1E75A3 100%) !important;
+  border-color: #1E75A3 !important;
+  color: #FFFFFF !important;
+}
+.cust-quick-pill.active i {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+/* 7. 次级按钮与轻量操作按钮 —— 纯白 + 中性深灰字，彻底降噪 */
+.button:not(.primary),
+button.button:not(.primary),
+a.button:not(.primary),
+.spro-btn-outline,
+.spro-btn-benefit {
+  background: #FFFFFF !important;
+  border: 1px solid #DCE6EE !important;
+  color: #334155 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+.button:not(.primary):hover,
+.spro-btn-outline:hover,
+.spro-btn-benefit:hover {
+  background: #F4FAFD !important;
+  border-color: #9BD4EC !important;
+  color: #1E79A8 !important;
+}
+.link-button,
+.alloc-btn {
+  background: #F4F9FC !important;
+  border: 1px solid #D9EAF4 !important;
+  color: #1E79A8 !important;
+}
+.link-button:hover,
+.alloc-btn:hover {
+  background: #E8F5FC !important;
+  border-color: #9BD4EC !important;
+}
+
+/* 8. 全站徽章与标签极致降噪（不再五颜六色抢戏） */
+.badge,
+.tag,
+.plat-tag,
+.platform-pill,
+.group-count {
+  background: #F3F6F9 !important;
+  color: #475569 !important;
+  border: 1px solid #E2E9F0 !important;
+}
+.badge.blue,
+.tag.blue,
+.group-count {
+  background: #EEF7FC !important;
+  color: #1E79A8 !important;
+  border-color: #CFE7F4 !important;
+}
+.badge.green,
+.tag.green,
+.tool-wallet-chip:not(.low):not(.empty) {
+  background: #EFF7F5 !important;
+  color: #217362 !important;
+  border: 1px solid #CEE6E0 !important;
+}
+.badge.amber,
+.tag.amber,
+.tool-wallet-chip.low {
+  background: #FAF6EE !important;
+  color: #8A642B !important;
+  border: 1px solid #EBDDC4 !important;
+}
+.badge.red,
+.tag.red,
+.tool-wallet-chip.empty {
+  background: #FCF3F3 !important;
+  color: #AE4C52 !important;
+  border: 1px solid #F0D6D8 !important;
+}
+
+/* 销售系统所有辅助按钮与标签统一纯净天青 + 中性灰 */
+.spro-btn-violet-outline,
+.spro-rival-add-btn,
+.spro-ai-btn,
+.spro-smart-btn {
+  background: #F2F9FD !important;
+  border: 1px solid #C9E5F3 !important;
+  color: #1E79A8 !important;
+}
+.spro-btn-violet-outline:hover,
+.spro-rival-add-btn:hover,
+.spro-ai-btn:hover,
+.spro-smart-btn:hover {
+  background: #E5F4FB !important;
+  border-color: #8CCBE7 !important;
+}
+.spro-kw-icon,
+.spro-icon-badge,
+.spro-section-icon {
+  background: #EEF7FC !important;
+  color: #2B90C4 !important;
+}
+.spro-suffix-pill,
+.spro-suffix-chip,
+.spro-chip-btn {
+  border-color: #DCE6EE !important;
+  color: #475569 !important;
+  background: #FFFFFF !important;
+}
+.spro-suffix-pill:hover,
+.spro-suffix-chip:hover {
+  border-color: #8CCBE7 !important;
+  color: #1E79A8 !important;
+  background: #F4FAFD !important;
+}
+.spro-suffix-pill.active,
+.spro-suffix-chip.active,
+.spro-chip-btn.active {
+  background: #EAF6FC !important;
+  color: #1E79A8 !important;
+  border-color: #8CCBE7 !important;
+  box-shadow: none !important;
+}
+.spro-act-link,
+.spro-ai-tag {
+  color: #1E79A8 !important;
+}
+.spro-quota-fill,
+.bar-fill,
+.progress i {
+  background: linear-gradient(90deg, #8CCBE7, #2B90C4) !important;
+}
+
+/* 9. 诊断报告封面 & 客户端预览 Hero —— 改为浅清透天青晨雾封面（告别沉闷深蓝块！） */
+.spro-diag-hero {
+  background:
+    radial-gradient(ellipse at 86% 18%, rgba(255, 255, 255, 0.72), transparent 52%),
+    linear-gradient(125deg, #EEF8FD 0%, #D4EDF9 52%, #B2DFF3 100%) !important;
+  border: 1px solid #C8E5F4 !important;
+  box-shadow: 0 8px 24px -12px rgba(43, 144, 196, 0.18) !important;
+  color: #111827 !important;
+}
+.spro-diag-hero h2,
+.spro-diag-hero b { color: #111827 !important; }
+.spro-diag-hero p,
+.spro-diag-hero span { color: #475569 !important; }
+.spro-diag-kicker { color: #1E79A8 !important; }
+.spro-diag-meta-cell,
+.spro-diag-meta-foot {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(140, 203, 231, 0.45) !important;
+}
+.spro-diag-tab.active {
+  background: linear-gradient(180deg, #3DA3D6, #2686B8) !important;
+  color: #FFFFFF !important;
+  border-color: #247FAD !important;
+}
+.mini-hero {
+  background: linear-gradient(125deg, #EAF6FC 0%, #CFEBF8 55%, #A9DAEF 100%) !important;
+  color: #111827 !important;
+  border: 1px solid #C8E5F4 !important;
+}
+.mini-hero small { color: #475569 !important; }
+.mini-hero b { color: #111827 !important; }
+.mini-hero span {
+  background: #2B90C4 !important;
+  color: #FFFFFF !important;
+}
+.mini-side {
+  background: linear-gradient(180deg, #F4FAFD 0%, #FFFFFF 42%, #FFFFFF 100%) !important;
+}
+
+/* 10. 输入框焦点 */
+input:focus,
+select:focus,
+textarea:focus,
+.spro-input:focus,
+.spro-select:focus,
+.spro-textarea:focus {
+  border-color: #63B6DF !important;
+  box-shadow: 0 0 0 3px rgba(140, 203, 231, 0.28) !important;
+}
+.shell.oem-live-workspace {
+  background: transparent !important;
+}
+
+
+/* ==========================================================================
+   v5 扁平精修层（Flat Refine）：去渐变、去阴影、去花纹，回归干净克制的企业级质感
+   ========================================================================== */
+
+/* 画布：纯净浅灰，去掉顶部发脏的蓝色雾带 */
+html:not(.suite-root) body {
+  background: #F5F7FA !important;
+  background-image: none !important;
+}
+
+/* 侧栏：纯白 + 细线；选中项改为左侧色条 + 极浅底，不再用整块描边胶囊 */
+.sidebar,
+#sidebar {
+  background: #FFFFFF !important;
+  border-right: 1px solid #EBEEF2 !important;
+}
+.nav a,
+.nav button,
+#nav a {
+  position: relative;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+.nav a[aria-current="page"],
+.nav button[aria-current="page"],
+#nav a.active,
+#nav a[aria-current="page"] {
+  background: #F0F6FA !important;
+  color: #1F6E9C !important;
+  font-weight: 600 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.nav a[aria-current="page"]::after,
+#nav a.active::after,
+#nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #2A7FB0;
+}
+
+/* 顶栏：纯白，无毛玻璃 */
+.topbar {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #EBEEF2 !important;
+}
+
+/* 卡片：纯白 + 细边，完全去阴影 */
+.card,
+.metric,
+.panel,
+.spro-card,
+.spro-table-card,
+.spro-quotabar,
+.balance-bar,
+.simple-wallet-bar,
+.filter-bar,
+.workspace-cover {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E8ECF1 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.metric:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: #D5DEE6 !important;
+}
+.metric span::before { display: none !important; }
+
+/* Hero 横幅：去花纹去渐变，变成简洁白色标题卡 */
+.workspace-cover {
+  min-height: 0 !important;
+  padding: 20px 24px !important;
+}
+.cover-grid { display: none !important; }
+.cover-label {
+  background: #F0F6FA !important;
+  border: 0 !important;
+  color: #1F6E9C !important;
+}
+.cover-label::before { display: none !important; }
+
+/* 主按钮：纯色扁平，无渐变无光晕 */
+.button.primary,
+button.primary,
+a.button.primary,
+.spro-btn-blue,
+.spro-btn-violet,
+.spro-btn-purple,
+.pro-btn-cyan,
+.det-pill.active,
+.quick-chip.active,
+.cust-quick-pill.active,
+.cust-quick-btn.active,
+.wallet-tab[aria-selected="true"],
+.ver-tab.active,
+.spro-pill.active,
+.spro-tag-chip.active,
+.spro-diag-tab.active {
+  background: #2A7FB0 !important;
+  background-image: none !important;
+  border: 1px solid #2A7FB0 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+.button.primary:hover,
+button.primary:hover,
+a.button.primary:hover,
+.spro-btn-blue:hover,
+.spro-btn-violet:hover,
+.cust-quick-pill.active:hover {
+  background: #23709C !important;
+  border-color: #23709C !important;
+}
+.cust-quick-pill,
+.cust-quick-pill.active {
+  border-radius: 999px !important;
+}
+
+/* 次级按钮 */
+.button:not(.primary),
+button.button:not(.primary),
+a.button:not(.primary),
+.spro-btn-outline,
+.spro-btn-benefit {
+  background: #FFFFFF !important;
+  border: 1px solid #DDE3EA !important;
+  color: #374151 !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+.link-button,
+.alloc-btn {
+  background: transparent !important;
+  border: 0 !important;
+  color: #2A7FB0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.link-button:hover,
+.alloc-btn:hover {
+  background: transparent !important;
+  color: #1F6E9C !important;
+  text-decoration: underline;
+}
+
+/* 徽章：一律灰底灰字，只有状态点区分；不再满屏彩色胶囊 */
+.badge,
+.tag,
+.badge.blue,
+.tag.blue,
+.plat-tag,
+.platform-pill,
+.group-count {
+  background: #F3F5F8 !important;
+  color: #4B5563 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+}
+.badge.green, .tag.green { background: #EEF6F3 !important; color: #2F6F5E !important; border: 0 !important; }
+.badge.amber, .tag.amber { background: #F8F4EC !important; color: #85652F !important; border: 0 !important; }
+.badge.red, .tag.red    { background: #F9EFF0 !important; color: #A2474E !important; border: 0 !important; }
+.tool-wallet-chip,
+.tool-wallet-chip.low,
+.tool-wallet-chip.empty {
+  border: 0 !important;
+  border-radius: 6px !important;
+}
+
+/* 销售诊断报告封面 & 预览：白底 */
+.spro-diag-hero,
+.mini-hero {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E8ECF1 !important;
+  box-shadow: none !important;
+}
+.mini-hero span { background: #2A7FB0 !important; }
+
+/* 输入框 */
+input, select, textarea {
+  border-radius: 8px !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #2A7FB0 !important;
+  box-shadow: 0 0 0 3px rgba(42, 127, 176, 0.12) !important;
+}

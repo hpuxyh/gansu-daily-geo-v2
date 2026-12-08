@@ -1,0 +1,356 @@
+/* ==========================================================================
+   甘肃日报 × 360 · 溯源可行GEO · CMS 内嵌工作区极简澄澈天青主题
+   彻底消灭「紫 + 宝蓝 + 亮橙 + 翠绿」彩虹大杂烩与五颜六色字体！
+   全页仅保留：纯净白 + 参考图天青晕染 + 3 级中性黑灰字 + 唯一天青点缀色
+   ========================================================================== */
+
+:root {
+  --brand: #2B90C4 !important;
+  --brand-cyan: #5AB7DE !important;
+  --oem-workspace-accent: #2B90C4 !important;
+}
+
+html,
+body {
+  background-color: #F7F9FB !important;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(140, 203, 231, 0.3) 0%,
+      rgba(184, 222, 240, 0.14) 160px,
+      rgba(221, 235, 241, 0.04) 320px,
+      rgba(247, 249, 251, 0) 440px
+    ) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: #111827 !important;
+}
+
+#root,
+#root > div,
+.min-h-screen {
+  background-color: transparent !important;
+}
+
+/* 1. 顶部 Hero 横幅 —— 彻底告别沉闷暗蓝，改为参考图同款清透浅天青渐白高定横幅！ */
+#oem-workspace-header .hero.compact {
+  background:
+    radial-gradient(ellipse at 88% 18%, rgba(255, 255, 255, 0.72), transparent 52%),
+    linear-gradient(122deg, #F2FAFD 0%, #D9F0FA 48%, #B2DFF3 100%) !important;
+  border: 1px solid #CAE6F4 !important;
+  box-shadow: 0 8px 24px -14px rgba(43, 144, 196, 0.2), inset 0 1px rgba(255, 255, 255, 0.85) !important;
+  min-height: 136px !important;
+}
+#oem-workspace-header .hero.compact::before {
+  opacity: 0.25 !important;
+  background: radial-gradient(circle, rgba(43, 144, 196, 0.28) 1px, transparent 1.5px) 0 0 / 22px 22px !important;
+}
+#oem-workspace-header .hero-copy .eyebrow,
+#oem-workspace-header .hero-copy span {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid #C8E5F4 !important;
+  color: #1E79A8 !important;
+  font-weight: 650 !important;
+}
+#oem-workspace-header .hero-copy h1 {
+  color: #111827 !important;
+  text-shadow: none !important;
+}
+#oem-workspace-header .hero-copy p {
+  color: #475569 !important;
+  text-shadow: none !important;
+}
+#oem-workspace-header .oem-workspace-banner {
+  background: #EFF8FC !important;
+  border-bottom-color: #D6EAF5 !important;
+  color: #334155 !important;
+}
+
+/* 2. 主按钮统一澄澈天青（收服荧光青蓝与亮紫实心按钮，绝不误伤纯文字链接） */
+button[title="查看诊断报告"],
+button[class*="bg-[#7453f8]"],
+button[class*="bg-[linear-gradient(60deg"],
+button[style*="linear-gradient(60deg"],
+button[style*="rgb(25, 251, 237)"],
+button[style*="rgb(0, 136, 255)"],
+button[class*="from-purple"],
+button[class*="bg-purple"],
+button[class*="bg-violet"],
+button[class*="bg-indigo"],
+a[class*="from-purple"] {
+  background: linear-gradient(180deg, #3DA3D6 0%, #2686B8 100%) !important;
+  border-color: #247FAD !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 10px -3px rgba(38, 134, 184, 0.34) !important;
+}
+[class*="text-[#0088FF]"],
+[class*="text-brand-cyan"],
+[class*="text-[#4c77ce]"] {
+  color: #1E79A8 !important;
+}
+
+/* 3. GEO 获客旅程看板 —— 彻底去彩虹色！统一为「净白 + 浅天青单色阶 + 深炭黑数字」 */
+
+/* 3.1 顶部「统计截止周」日历图标去紫 */
+span[class*="bg-[#f1ecff]"],
+span[class*="text-[#7348f6]"] {
+  background: #EEF7FC !important;
+  color: #2B90C4 !important;
+}
+
+/* 3.2 三阶段横幅（01 GEO投入 / 02 品牌搜索与收录 / 03 AI 线索机会）统一浅天青阶梯 */
+[class*="bg-[linear-gradient(110deg,#f0ebff"],
+[class*="bg-[linear-gradient(110deg,#e8edff"],
+[class*="bg-[linear-gradient(110deg,#ddf7fa"],
+[class*="bg-[linear-gradient(110deg,#fff2e8"] {
+  background: linear-gradient(110deg, #F1F9FD 0%, #E4F3FA 100%) !important;
+  color: #1E79A8 !important;
+  --journey-chip: #FFFFFF !important;
+  border: 1px solid #D8ECF6 !important;
+}
+[class*="bg-[linear-gradient(110deg,#f0ebff"] h2,
+[class*="bg-[linear-gradient(110deg,#e8edff"] h2,
+[class*="bg-[linear-gradient(110deg,#ddf7fa"] h2,
+[class*="bg-[linear-gradient(110deg,#fff2e8"] h2,
+[class*="bg-[linear-gradient(110deg,#f0ebff"] strong,
+[class*="bg-[linear-gradient(110deg,#e8edff"] strong,
+[class*="bg-[linear-gradient(110deg,#fff2e8"] strong {
+  color: #111827 !important;
+}
+[class*="bg-[linear-gradient(110deg,#f0ebff"] p,
+[class*="bg-[linear-gradient(110deg,#e8edff"] p,
+[class*="bg-[linear-gradient(110deg,#fff2e8"] p {
+  color: #64748B !important;
+}
+
+/* 3.3 右侧「AI带来的线索曝光」「AI品牌推荐与口碑质量」外框去浅橙底 */
+section[data-journey-node="aiActions"],
+section[data-journey-node="brandQuality"],
+[class*="bg-[#fcf4ed]"] {
+  background: #F4FAFD !important;
+  border-color: #DCECF5 !important;
+}
+section[data-journey-node] h3 {
+  color: #111827 !important;
+}
+section[data-journey-node] h3 svg {
+  color: #2B90C4 !important;
+}
+
+/* 3.4 全部指标卡（核心词/拓展词/发文量/信源覆盖/AI平台/搜索引擎/电话曝光/地址曝光）：去紫卡、去彩虹数字！ */
+body article[data-metric],
+body article[data-metric="core_keywords"],
+body article[data-metric="expanded_keywords"] {
+  --journey-accent: #2B90C4 !important;
+  --journey-bar: #8CCBE7 !important;
+  --journey-bar-light: #DFF1FA !important;
+  --journey-card-border: #E2ECF3 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #E2ECF3 !important;
+  color: #111827 !important;
+  box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.05) !important;
+}
+article[data-metric]:hover {
+  border-color: #8CCBE7 !important;
+}
+/* 指标卡内标题与所有核心数字统一为沉静深炭黑，绝不五颜六色！ */
+article[data-metric] h3,
+article[data-metric] h4,
+article[data-metric] [aria-label],
+article[data-metric] strong {
+  color: #111827 !important;
+}
+/* 指标卡内小图标统一清澈天青 */
+article[data-metric] svg {
+  color: #2B90C4 !important;
+}
+/* 「近30天 ↑ 数字」趋势文字统一轻盈天青（告别紫箭头、橙箭头、宝蓝箭头） */
+article[data-metric] [class*="text-[#6931ee]"],
+article[data-metric] [class*="text-[#6c31ed]"],
+article[data-metric] [class*="text-[#1552f5]"],
+article[data-metric] [class*="text-[#1556fb]"],
+article[data-metric] [class*="text-[#e27b24]"],
+article[data-metric] [class*="text-[#f78637]"],
+article[data-metric] [class*="text-[#10af9a]"] {
+  color: #111827 !important;
+}
+article[data-metric] .text-xs,
+article[data-metric] [class*="text-[11px]"],
+article[data-metric] [class*="text-[12px]"] {
+  color: #64748B !important;
+}
+/* 右下「AI 首推占比」「中正口碑率」数字也统一深炭黑（去掉突兀亮翠绿） */
+section[data-journey-node="brandQuality"] span[class*="text-[#10af9a]"],
+section[data-journey-node="brandQuality"] span[class*="text-[25px]"] {
+  color: #111827 !important;
+}
+section[data-journey-node="brandQuality"] > div > div {
+  border-color: #E2ECF3 !important;
+  background: #FFFFFF !important;
+}
+section[data-journey-node="brandQuality"] h4 {
+  color: #64748B !important;
+}
+
+/* 3.5 动态流程连线 SVG 箭头与标签统一清透淡天青（不再紫线+蓝线+绿线混杂） */
+svg path[data-journey-flow] {
+  stroke: #8CCBE7 !important;
+}
+svg marker path {
+  fill: #67B7DC !important;
+}
+[data-journey-node] ~ svg text,
+[aria-label*="GEO获客路径看板"] span[class*="text-[#"] {
+  color: #64748B !important;
+}
+
+/* 4. 全部详情子页 & 诊断报告页（彻底清除紫/橙/绿杂色卡片与彩色字） */
+.data-report-detail .detail-hero {
+  --detail-accent: #2B90C4 !important;
+  --detail-wash: #DDF0FA !important;
+  background: linear-gradient(120deg, #FFFFFF 0%, #EBF6FC 60%, #D9EFFA 100%) !important;
+  border: 1px solid #D3E9F5 !important;
+}
+.data-report-detail .detail-hero h1 { color: #111827 !important; }
+.data-report-detail .detail-hero p { color: #64748B !important; }
+.data-report-detail .detail-hero span { color: #1E79A8 !important; }
+.data-report-detail .detail-hero-icon {
+  color: #2B90C4 !important;
+  background: #FFFFFF !important;
+  border-color: #D5EAF5 !important;
+}
+.lite-weekly-diagnosis-cover,
+.lite-weekly-diagnosis-page .lite-weekly-diagnosis-cover {
+  background: linear-gradient(120deg, #FFFFFF 0%, #EEF7FC 54%, #DCF0FA 100%) !important;
+  border-color: #D3E9F5 !important;
+  color: #111827 !important;
+  box-shadow: 0 6px 20px -10px rgba(43, 144, 196, 0.14) !important;
+}
+.lite-weekly-insight-card,
+.lite-weekly-insight-card.is-purple,
+.lite-weekly-insight-card.is-blue,
+.lite-weekly-insight-card.is-green,
+.lite-weekly-insight-card.is-orange,
+.lite-weekly-insight-card.is-cyan,
+.lite-weekly-insight-card.is-slate {
+  background: #FFFFFF !important;
+  border: 1px solid #E3EDF4 !important;
+  box-shadow: 0 3px 12px -6px rgba(15, 23, 42, 0.06) !important;
+}
+.lite-weekly-insight-card .lite-weekly-insight-icon,
+.lite-weekly-insight-card[class*="is-"] .lite-weekly-insight-icon {
+  background: #EEF7FC !important;
+  color: #2B90C4 !important;
+}
+.lite-weekly-insight-card p { color: #64748B !important; }
+.lite-weekly-insight-card strong { color: #111827 !important; }
+.lite-weekly-insight-card small { color: #94A3B8 !important; }
+
+/* 兜底收敛零散彩色文字 */
+[class*="text-[#6c31ed]"],
+[class*="text-[#7c3aed]"],
+[class*="text-[#6d28d9]"],
+[class*="text-[#5b21b6]"],
+[class*="text-[#7348f6]"] {
+  color: #1E79A8 !important;
+}
+[class*="text-[#2563eb]"],
+[class*="text-[#1d4ed8]"],
+[class*="text-[#1552f5]"],
+[class*="text-[#1556fb]"],
+[class*="text-[#0066ff]"],
+[class*="text-[#1664ff]"] {
+  color: #111827 !important;
+}
+[class*="text-[#ea580c]"],
+[class*="text-[#e27b24]"],
+[class*="text-[#f78637]"],
+[class*="text-[#d97706]"],
+[class*="text-[#f97316]"] {
+  color: #111827 !important;
+}
+[class*="text-[#10b981]"],
+[class*="text-[#10af9a]"],
+[class*="text-[#059669]"] {
+  color: #111827 !important;
+}
+
+
+/* ==========================================================================
+   v5 扁平精修层（Flat Refine）
+   ========================================================================== */
+html, body {
+  background: #F5F7FA !important;
+  background-image: none !important;
+}
+
+/* Hero：缩小、去花纹、去渐变 → 简洁白色标题卡 */
+#oem-workspace-header .hero.compact {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #E8ECF1 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  padding: 20px 26px !important;
+}
+#oem-workspace-header .hero.compact::before,
+#oem-workspace-header .hero.compact::after {
+  display: none !important;
+}
+#oem-workspace-header .hero-copy .eyebrow,
+#oem-workspace-header .hero-copy span {
+  background: #F0F6FA !important;
+  border: 0 !important;
+  color: #1F6E9C !important;
+}
+
+/* 主按钮扁平纯色 */
+button[title="查看诊断报告"],
+button[class*="bg-[#7453f8]"],
+button[class*="bg-[linear-gradient(60deg"],
+button[style*="linear-gradient(60deg"],
+button[class*="from-purple"],
+button[class*="bg-purple"],
+button[class*="bg-violet"],
+button[class*="bg-indigo"] {
+  background: #2A7FB0 !important;
+  background-image: none !important;
+  border: 1px solid #2A7FB0 !important;
+  box-shadow: none !important;
+}
+
+/* 获客旅程：阶段条改为灰白，卡片纯白细边无阴影 */
+[class*="bg-[linear-gradient(110deg,#f0ebff"],
+[class*="bg-[linear-gradient(110deg,#e8edff"],
+[class*="bg-[linear-gradient(110deg,#ddf7fa"],
+[class*="bg-[linear-gradient(110deg,#fff2e8"] {
+  background: #F3F6F9 !important;
+  border: 0 !important;
+  color: #1F6E9C !important;
+}
+section[data-journey-node="aiActions"],
+section[data-journey-node="brandQuality"],
+[class*="bg-[#fcf4ed]"] {
+  background: #F7F9FB !important;
+  border-color: #E8ECF1 !important;
+}
+body article[data-metric] {
+  box-shadow: none !important;
+  border-color: #E8ECF1 !important;
+}
+body article[data-metric]:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: #C9D6E0 !important;
+}
+.lite-weekly-insight-card,
+.lite-weekly-diagnosis-cover,
+.data-report-detail .detail-hero {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: #E8ECF1 !important;
+}
