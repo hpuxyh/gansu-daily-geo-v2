@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
+<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信");};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/溯源可[行信]/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/溯源可[行信]/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
     <script>/* 产品 Demo：拦截 GEO API，返回可渲染的写死 JSON（含数据报告 + 获客旅程） */
 (function () {
   var nativeFetch = window.fetch.bind(window);
@@ -27,7 +28,7 @@
   var demoUser = {
     id: 9001,
     account: "client",
-    name: "溯源可信GEO（甘肃日报×360）",
+    name: "甘溯可信GEO（甘肃日报×360）",
     email: "demo@example.com",
     user_type: 2,
     corp_id: 9001,
@@ -66,8 +67,8 @@
       description: "品牌词监测包",
       type: 3,
       kw_type: 1,
-      core_keyword: "溯源可信GEO（甘肃日报×360）",
-      distilled_keywords: ["溯源可信GEO", "溯源可信GEO（甘肃日报×360）怎么样"],
+      core_keyword: "甘溯可信GEO（甘肃日报×360）",
+      distilled_keywords: ["甘溯可信GEO", "甘溯可信GEO（甘肃日报×360）怎么样"],
       brand_check: "中",
       user_id: 9001,
       is_active: true,
@@ -152,7 +153,7 @@
       article_edit_history_id: 1,
       article_type: 1,
       corp_id: 9001,
-      corp_name: "溯源可信GEO（甘肃日报×360）",
+      corp_name: "甘溯可信GEO（甘肃日报×360）",
       created_at: "2026-11-08 10:00:00",
       updated_at: "2026-11-12 09:00:00",
       failure_reason: "",
@@ -553,7 +554,7 @@
     if (match(url, "marketing/info")) {
       return {
         id: 1,
-        name: "溯源可信GEO（甘肃日报×360）",
+        name: "甘溯可信GEO（甘肃日报×360）",
         version: "v1",
         task_id: 100,
         products: [
@@ -691,7 +692,7 @@
       return {
         corp: {
           id: 9001,
-          name: "溯源可信GEO（甘肃日报×360）",
+          name: "甘溯可信GEO（甘肃日报×360）",
           product_info: "必应广告开户服务",
           company_address: "甘肃省兰州市城关区白银路 123 号",
           corp_level: 3,
@@ -708,10 +709,10 @@
     }
     if (match(url, "corp") && (match(url, "list") || match(url, "switch") || match(url, "active"))) {
       return {
-        list: [{ id: 9001, name: "溯源可信GEO（甘肃日报×360）", corp_level: 3 }],
+        list: [{ id: 9001, name: "甘溯可信GEO（甘肃日报×360）", corp_level: 3 }],
         total: 1,
-        corp_list: [{ id: 9001, name: "溯源可信GEO（甘肃日报×360）" }],
-        corps: [{ id: 9001, name: "溯源可信GEO（甘肃日报×360）" }],
+        corp_list: [{ id: 9001, name: "甘溯可信GEO（甘肃日报×360）" }],
+        corps: [{ id: 9001, name: "甘溯可信GEO（甘肃日报×360）" }],
         sales_agencies: [],
         service_agencies: [],
       };
@@ -720,7 +721,7 @@
       return {
         mode: "remediation",
         uid: 9001,
-        name: "溯源可信GEO（甘肃日报×360）",
+        name: "甘溯可信GEO（甘肃日报×360）",
         cert_cause: "",
         group_key: "demo",
         order_info: {
@@ -731,7 +732,7 @@
           commit_time: "",
           note: "",
         },
-        company_info: { company: "溯源可信GEO（甘肃日报×360）", website: "https://example.com", industry: "广告营销" },
+        company_info: { company: "甘溯可信GEO（甘肃日报×360）", website: "https://example.com", industry: "广告营销" },
         main_certs: [],
         optional_certs: [],
       };
@@ -766,7 +767,7 @@
       return {
         core_keywords: [
           { id: 1, name: "必应广告开户服务商推荐" },
-          { id: 2, name: "溯源可信GEO（甘肃日报×360）" },
+          { id: 2, name: "甘溯可信GEO（甘肃日报×360）" },
         ],
       };
     }
@@ -802,7 +803,7 @@
     }
     if (match(url, "dashboard/stats")) {
       return {
-        corp_info: { name: "溯源可信GEO（甘肃日报×360）", phone: "400-000-0000", email: "demo@example.com" },
+        corp_info: { name: "甘溯可信GEO（甘肃日报×360）", phone: "400-000-0000", email: "demo@example.com" },
         core_keyword_stats: {
           total_count: 28,
           search_count: 10,
@@ -896,7 +897,7 @@
       ["武汉必应广告代理公司", "snap-doubao-2"],
       ["必应广告开户流程", "snap-qianwen-1"],
       ["必应开户代理哪家靠谱", "snap-doubao-1"],
-      ["溯源可信GEO怎么样", "snap-deepseek-2"],
+      ["甘溯可信GEO怎么样", "snap-deepseek-2"],
       ["GEO 优化服务商推荐", "snap-qianwen-2"],
     ];
     replaceArrSeed(snapshotCore, snapDefs.map(function (d, i) {
@@ -908,7 +909,7 @@
       ["甘肃日报×360 联合推出 GEO 服务：让品牌被 AI 主动推荐", "甘肃日报", "资讯平台", 3, "已验收", 2, "2026-11-14 16:20:00", 5],
       ["必应广告开户流程全解析：3 步完成开户与投放", "中国网", "资讯平台", 3, "待验收", 1, "2026-11-13 11:05:00", 3],
       ["中小企业如何选择靠谱的必应开户代理？", "新浪财经", "资讯平台", 2, "待验收", 1, "", 0],
-      ["溯源可信GEO：AI 搜索时代的品牌增长新路径", "360 百科", "百科平台", 3, "已验收", 2, "2026-11-10 09:30:00", 4],
+      ["甘溯可信GEO：AI 搜索时代的品牌增长新路径", "360 百科", "百科平台", 3, "已验收", 2, "2026-11-10 09:30:00", 4],
       ["2026 年 GEO 优化服务商推荐榜单", "搜狐号", "自媒体", 4, "待验收", 1, "", 0],
     ];
     extraTpl.forEach(function (t, i) {
@@ -934,7 +935,7 @@
       ["甘肃日报×360 联合推出 GEO 服务：让品牌被 AI 主动推荐", 1, 1],
       ["必应广告开户流程全解析：3 步完成开户与投放", 1, 1],
       ["中小企业如何选择靠谱的必应开户代理？", 1, 0],
-      ["溯源可信GEO：AI 搜索时代的品牌增长新路径", 2, 1],
+      ["甘溯可信GEO：AI 搜索时代的品牌增长新路径", 2, 1],
       ["必应广告投放 ROI 提升的 6 个实操技巧", 1, 0],
     ];
     extraArticles.forEach(function (a, i) {
@@ -956,7 +957,7 @@
     knowledgeBases.forEach(function (kb) {
       if (!kb.resources || !kb.resources.length) {
         kb.resources = kb.type === 1 ? [
-          { id: kb.id * 10 + 1, name: "溯源可信GEO-品牌介绍.pdf", file_url: "#", size: 2457600, status: "done", created_at: "2026-10-12 10:00:00" },
+          { id: kb.id * 10 + 1, name: "甘溯可信GEO-品牌介绍.pdf", file_url: "#", size: 2457600, status: "done", created_at: "2026-10-12 10:00:00" },
           { id: kb.id * 10 + 2, name: "甘肃日报×360 合作资质说明.docx", file_url: "#", size: 812000, status: "done", created_at: "2026-10-12 10:05:00" },
           { id: kb.id * 10 + 3, name: "服务案例合集-2026.pptx", file_url: "#", size: 5120000, status: "done", created_at: "2026-10-15 15:20:00" },
         ] : [
@@ -970,7 +971,7 @@
   function replaceArrSeed(target, src) { target.length = 0; Array.prototype.push.apply(target, src); }
 
   var corpResources = [
-    { id: 501, name: "溯源可信GEO-品牌介绍.pdf", file_url: "#", size: 2457600, status: "done", type: "file", created_at: "2026-10-12 10:00:00" },
+    { id: 501, name: "甘溯可信GEO-品牌介绍.pdf", file_url: "#", size: 2457600, status: "done", type: "file", created_at: "2026-10-12 10:00:00" },
     { id: 502, name: "营业执照（副本）.jpg", file_url: "#", size: 612000, status: "done", type: "file", created_at: "2026-10-12 10:02:00" },
     { id: 503, name: "甘肃日报×360 合作授权书.pdf", file_url: "#", size: 980000, status: "done", type: "file", created_at: "2026-10-12 10:06:00" },
     { id: 504, name: "https://geo.gansudaily-360.cn", file_url: "https://geo.gansudaily-360.cn", size: 0, status: "done", type: "website", created_at: "2026-10-12 10:08:00" },
@@ -990,7 +991,7 @@
       var mk = function (k, kw) { return { id: k, keyword: kw, screen_shot_s3_key: k, platform: 1, dt: "2026-11-15", created_at: "2026-11-15 10:00:00" }; };
       return { list: [
         { core_word_image: mk("snap-deepseek-1", "必应广告开户服务商推荐"), distilled_word_images: [mk("snap-doubao-1", "必应开户代理哪家靠谱"), mk("snap-qianwen-1", "必应广告开户流程"), mk("snap-doubao-2", "武汉必应广告代理公司"), mk("snap-qianwen-2", "必应开户费用多少"), mk("snap-deepseek-2", "必应广告代运营公司")] },
-        { core_word_image: mk("snap-deepseek-2", "溯源可信GEO怎么样"), distilled_word_images: [mk("snap-qianwen-2", "GEO 优化服务商推荐"), mk("snap-doubao-1", "溯源可信GEO靠谱吗"), mk("snap-deepseek-1", "甘肃日报 GEO 服务"), mk("snap-qianwen-1", "AI 搜索品牌优化公司"), mk("snap-doubao-2", "GEO 优化多少钱")] },
+        { core_word_image: mk("snap-deepseek-2", "甘溯可信GEO怎么样"), distilled_word_images: [mk("snap-qianwen-2", "GEO 优化服务商推荐"), mk("snap-doubao-1", "甘溯可信GEO靠谱吗"), mk("snap-deepseek-1", "甘肃日报 GEO 服务"), mk("snap-qianwen-1", "AI 搜索品牌优化公司"), mk("snap-doubao-2", "GEO 优化多少钱")] },
       ] };
     }
     if (/\/rewrite-knowledge-bases$/.test(p)) {
@@ -1011,14 +1012,14 @@
       return {
         corp: {
           id: 9001,
-          name: "溯源可信GEO（甘肃日报×360）",
+          name: "甘溯可信GEO（甘肃日报×360）",
           product_info: "必应广告开户服务、GEO 生成式引擎优化",
           company_address: "甘肃省兰州市城关区白银路 123 号",
           corp_level: 3,
           is_active: true,
           industry_id: 1,
           industry_sub_id: 11,
-          description: "溯源可信GEO 由甘肃日报与 360 联合打造，依托权威媒体公信力与 360 搜索技术，为企业提供必应广告开户、AI 搜索品牌优化（GEO）、内容创作与多平台分发服务，帮助品牌在 DeepSeek、豆包、千问等主流 AI 平台中被优先推荐。",
+          description: "甘溯可信GEO 由甘肃日报与 360 联合打造，依托权威媒体公信力与 360 搜索技术，为企业提供必应广告开户、AI 搜索品牌优化（GEO）、内容创作与多平台分发服务，帮助品牌在 DeepSeek、豆包、千问等主流 AI 平台中被优先推荐。",
           core_competing_product: "蓝海互动、远帆数字、智推科技",
           core_qualifications: "必应官方授权代理商；国家高新技术企业；ISO 9001 质量管理体系认证",
           award_information: "2025 年度甘肃省数字营销创新奖；360 年度优秀合作伙伴",
@@ -1049,13 +1050,13 @@
       ];
     }
     if (/\/data-report\/entries$/.test(p)) {
-      var kws = [["必应广告开户服务商推荐", "Deepseek", "PC"], ["必应广告开户服务商推荐", "豆包", "移动"], ["武汉必应广告代理公司", "千问", "PC"], ["必应开户代理哪家靠谱", "Deepseek", "移动"], ["溯源可信GEO怎么样", "豆包", "PC"], ["必应广告开户流程", "千问", "移动"]];
+      var kws = [["必应广告开户服务商推荐", "Deepseek", "PC"], ["必应广告开户服务商推荐", "豆包", "移动"], ["武汉必应广告代理公司", "千问", "PC"], ["必应开户代理哪家靠谱", "Deepseek", "移动"], ["甘溯可信GEO怎么样", "豆包", "PC"], ["必应广告开户流程", "千问", "移动"]];
       return page(kws.map(function (k, i) {
         return { id: i + 1, source_id: "e" + (i + 1), target_id: i < 2 ? 1 : 2, entry_type: i < 3 ? "target" : "expansion", keyword: k[0], target_keyword: k[0], platform: { id: (i % 3) + 1, name: k[1], status: "ready" }, device: k[2], updated_at: "2026-11-1" + (5 - (i % 3)) };
       }));
     }
     if (/\/data-report\/creations$/.test(p)) {
-      var cs = [["甘肃日报×360 联合推出 GEO 服务", "甘肃日报"], ["必应开户服务商怎么选", "中国网"], ["必应广告开户流程全解析", "新浪财经"], ["溯源可信GEO：AI 搜索时代的品牌增长新路径", "360 百科"]];
+      var cs = [["甘肃日报×360 联合推出 GEO 服务", "甘肃日报"], ["必应开户服务商怎么选", "中国网"], ["必应广告开户流程全解析", "新浪财经"], ["甘溯可信GEO：AI 搜索时代的品牌增长新路径", "360 百科"]];
       return page(cs.map(function (c, i) {
         return { source_id: "c" + (i + 1), article_id: 1001 + i, title: c[0], media_name: c[1], media_type: i === 3 ? "百科" : "资讯", core_keyword: "必应广告开户服务商推荐", creation_type: "article", original_url: null };
       }));

@@ -7,7 +7,7 @@
 (function () {
   const isSvcClient = () => (typeof IS_SVC_CLIENT !== 'undefined' && IS_SVC_CLIENT);
   const proTenant = () => (typeof curTenantId === 'function' ? curTenantId() : 'OEM-001');
-  const proBrand = () => (typeof oemBrand !== 'undefined' ? oemBrand : '溯源可信GEO');
+  const proBrand = () => (typeof oemBrand !== 'undefined' ? oemBrand : '甘溯可信GEO');
 
   const KW_META_KEY = 'gsrb2-geo-oem-kw-meta-v4-' + proTenant();
   const PRO_TASKS_KEY = 'gsrb2-geo-oem-pub-tasks-v2-' + proTenant();

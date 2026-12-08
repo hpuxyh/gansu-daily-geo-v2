@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
   <head>
+<script data-gs-brand-migrate>(function(){var r=function(s){return String(s).replace(/溯源可[行信]/g,"甘溯可信");};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^gsrb2?-(geo-oem|cms-demo)/.test(k)){var v=localStorage.getItem(k);if(v&&/溯源可[行信]/.test(v))localStorage.setItem(k,r(v));}}}catch(e){}try{document.cookie.split(";").forEach(function(c){var eq=c.indexOf("=");var n=eq>-1?c.slice(0,eq).trim():c.trim();if(/^gsrb2?-geo-oem-/.test(n)){var raw=eq>-1?c.slice(eq+1):"";try{var dec=decodeURIComponent(raw);if(/溯源可[行信]/.test(dec))document.cookie=n+"="+encodeURIComponent(r(dec))+"; path=/; max-age=2592000; SameSite=Lax";}catch(e){}}});}catch(e){}try{var u=new URL(location.href);var b=u.searchParams.get("brand");if(b&&/溯源可[行信]/.test(b)){u.searchParams.set("brand",r(b));history.replaceState(null,"",u.toString());}}catch(e){}})();</script>
     <script>
 /* 复用研发 Demo 预置本地会话（支持 URL ?tenant= 联动顶部代理商切换，无需后端） */
 (function () {
   var qs = new URLSearchParams(window.location.search);
   var reqTid = qs.get("tenant") || "";
   var fallback = {
-    "OEM-001": { id: "OEM-001", name: "甘肃日报×360", brand: "溯源可信GEO", color: "#2B90C4" },
+    "OEM-001": { id: "OEM-001", name: "甘肃日报×360", brand: "甘溯可信GEO", color: "#2B90C4" },
     "OEM-002": { id: "OEM-002", name: "海港品牌咨询", brand: "海港增长", color: "#0891b2" },
     "OEM-003": { id: "OEM-003", name: "北辰企业服务", brand: "北辰 GEO", color: "#6366f1" }
   };
@@ -43,7 +44,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./assets-brand/logo-gansu.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>溯源可信GEO · 甘肃日报×360 · 服务版优化师端</title>
+    <title>甘溯可信GEO · 甘肃日报×360 · 服务版优化师端</title>
     <script>window.__OEM_APP__ = "svc-opt";</script>
     <script type="module" crossorigin src="./assets-oem/main-visiGGRQ.js"></script>
     <link rel="stylesheet" crossorigin href="./assets-oem/main-DKv24Ssc.css">
